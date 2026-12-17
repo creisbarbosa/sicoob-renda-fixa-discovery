@@ -1,0 +1,2237 @@
+openapi: 3.0.3
+info:
+  title: API Investimentos — Renda Fixa v2
+  version: 2.0.0-proposta
+  license:
+    name: Proposta para case — uso restrito à avaliação do case
+    url: https://exemplo.siscoop.local/licenca-case
+  description: '**Proposta para case, com sistema fictício. Não é contrato vigente e não é executável contra produção.**
+    Os servidores e a URL de token são fictícios (domínio `exemplo.siscoop.local`) e o Try-it-out está desabilitado
+    na página do Swagger.
+
+
+    Evolução versionada em `/api/v2`, preservando os recursos do case sem renomear: títulos disponíveis, posição,
+    detalhes e movimentações, aplicação, resgate e cancelamento (agora sobre a solicitação, que nasce com `idSolicitacao`).
+    Rotas novas, marcadas como tal na documentação técnica: linha do tempo da solicitação, pré-validação de aplicação,
+    pré-validação de resgate e consulta de solicitação.
+
+
+    **Envelope único** em sucesso e erro: `{mensagens: [{codigo, mensagem, ...}], resultado: {...} | null}`. `codigo`
+    é sempre string semântica (ex.: `PRODUTO_EM_CARENCIA`).
+
+
+    **Autenticação (premissa a validar):** OAuth2 `client_credentials` identifica a aplicação cliente (`client_id`,
+    com mTLS como premissa a validar com segurança/arquitetura); a identidade do cooperado vem do contexto autenticado
+    do canal/token do usuário final, vinculado a cooperativa e conta. O servidor valida que `idCliente`, `numCooperativa`
+    e `numConta` pertencem a esse contexto e responde `403` se divergirem, sem revelar se o recurso existe para
+    outro cooperado (anti-enumeração). Escopos `investimentos_consulta`, `investimentos_aplicacao` e `investimentos_resgate`
+    são premissa a validar; o cancelamento usa o escopo de escrita conforme o tipo da solicitação (aplicação ou
+    resgate).
+
+
+    **Data freshness** — há quanto tempo o dado foi atualizado: respostas de posição, títulos e operação informam
+    `dataBase` e a idade/defasagem do dado (`idadeDadoSegundos`, data age/lag), para o canal nunca exibir número
+    sem contexto.
+
+
+    **Liquidação e cancelamento (premissa a validar):** liquidação até as 17h é a janela de processamento prevista;
+    o cancelamento é aceito até as 17:59 somente se a solicitação ainda não tiver sido liquidada. A corrida entre
+    liquidação e cancelamento é resolvida por transição de estado atômica no servidor: quem gravar primeiro vence,
+    e a resposta informa o estado final, `podeCancelar` e `prazoCancelamento`.'
+servers:
+- url: https://api.exemplo.siscoop.local
+  description: Ambiente fictício de exemplo do case — não é produção
+- url: https://sandbox.exemplo.siscoop.local
+  description: Sandbox fictício de exemplo do case — não é ambiente real
+tags:
+- name: Títulos
+  description: Títulos disponíveis, aplicação e resgate
+- name: Posição
+  description: Posição consolidada e movimentações da conta
+- name: Operações
+  description: Detalhe de operações (lotes)
+- name: Solicitações
+  description: Estado acompanhável, linha do tempo e cancelamento de solicitações
+paths:
+  /api/v2/titulos/disponiveis:
+    post:
+      tags:
+      - Títulos
+      summary: Listar títulos disponíveis
+      operationId: listarTitulosDisponiveis
+      description: Lista RDC, LCI e LCA com regra, informação mínima e elegibilidade para o contexto informado.
+        Mantém o POST e o `idCliente` do case; o corpo acrescenta `numCooperativa` e `numConta` porque disponibilidade,
+        mínimo e elegibilidade podem variar por cooperativa/conta — sem esse contexto, `elegivel` seria inexplicável.
+        O servidor valida o contexto contra a identidade autenticada e responde 403 em divergência.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Títulos disponíveis para o contexto
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/TitulosDisponiveisResponse'
+              example:
+                mensagens:
+                - codigo: OPERACAO_CONCLUIDA
+                  mensagem: Consulta realizada com sucesso.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  dataBase: '2026-12-14T10:28:00-03:00'
+                  idadeDadoSegundos: 120
+                  situacaoDataFreshness: DEFASADO
+                  titulos:
+                  - idTitulo: '42'
+                    tipo: RDC
+                    nome: RDC Pós-fixado
+                    emissor: Cooperativa singular (exemplo)
+                    valorMinimo: 1000.0
+                    moeda: BRL
+                    indexador: CDI
+                    percentualIndexador: 1.0
+                    taxaBrutaAnual: null
+                    prazoMeses: 36
+                    carenciaMeses: 12
+                    dataVencimentoEstimada: '2029-12-14'
+                    dataFimCarenciaEstimada: '2027-12-14'
+                    liquidezAposCarencia: true
+                    tributacao: IR_REGRESSIVO_E_IOF_SE_APLICAVEL
+                    regraTributariaId: RT_EXEMPLO_RDC_REGRESSIVA
+                    versaoRegra: VR_EXEMPLO_001
+                    custos: []
+                    garantia:
+                      tipo: FGCOOP
+                      limite: 250000.0
+                      observacao: 'Premissa a validar: cobertura conforme regulamento do FGCoop e elegibilidade
+                        do instrumento, por CPF/CNPJ e por instituição. Não é promessa de cobertura integral.'
+                    riscoResumo: Risco de crédito da cooperativa emissora, observada a garantia aplicável.
+                    janelaLiquidacao: ATE_17H_DIA_UTIL
+                    elegivel: true
+                    motivoNaoElegivel: null
+                  - idTitulo: '77'
+                    tipo: LCI
+                    nome: LCI Pós-fixada
+                    emissor: Cooperativa singular (exemplo)
+                    valorMinimo: 1000.0
+                    moeda: BRL
+                    indexador: CDI
+                    percentualIndexador: 0.9
+                    taxaBrutaAnual: null
+                    prazoMeses: 24
+                    carenciaMeses: 12
+                    dataVencimentoEstimada: '2028-12-14'
+                    dataFimCarenciaEstimada: '2027-12-14'
+                    liquidezAposCarencia: true
+                    tributacao: ISENTO_IR_PF_SE_APLICAVEL
+                    regraTributariaId: RT_EXEMPLO_LCI_EMISSAO_ATE_2026
+                    versaoRegra: VR_EXEMPLO_001
+                    custos: []
+                    garantia:
+                      tipo: FGCOOP
+                      limite: 250000.0
+                      observacao: 'Premissa a validar: cobertura conforme regulamento do FGCoop e elegibilidade
+                        do instrumento, por CPF/CNPJ e por instituição. Não é promessa de cobertura integral.'
+                    riscoResumo: Risco de crédito da cooperativa emissora, observada a garantia aplicável.
+                    janelaLiquidacao: ATE_17H_DIA_UTIL
+                    elegivel: false
+                    motivoNaoElegivel: TITULO_INDISPONIVEL_NA_COOPERATIVA
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_consulta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TitulosDisponiveisRequest'
+            example:
+              idCliente: cli_exemplo_001
+              numCooperativa: 5001
+              numConta: 10011
+  /api/v2/cooperativas/{numCooperativa}/contas/{numConta}/posicao:
+    get:
+      tags:
+      - Posição
+      summary: Consultar posição
+      operationId: consultarPosicao
+      description: Posição consolidada com bruto, líquido estimado, impostos, datas completas, elegibilidade, data-base
+        e idade/defasagem do dado. Solicitações pendentes aparecem separadas do resumo.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IfNoneMatch'
+      - $ref: '#/components/parameters/NumCooperativa'
+      - $ref: '#/components/parameters/NumConta'
+      responses:
+        '200':
+          description: Posição consolidada
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/PosicaoResponse'
+              example:
+                mensagens:
+                - codigo: OPERACAO_CONCLUIDA
+                  mensagem: Consulta realizada com sucesso.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  numCooperativa: 5001
+                  numConta: 10011
+                  dataBase: '2026-12-14T10:28:00-03:00'
+                  idadeDadoSegundos: 120
+                  situacaoDataFreshness: DEFASADO
+                  estadoPosicao: DESATUALIZADA
+                  resumo:
+                    valorAplicado: 2500.0
+                    valorBrutoAtual: 3000.0
+                    valorLiquidoEstimado: 2920.0
+                    moeda: BRL
+                  operacoes:
+                  - idOperacao: op_01JXYZ
+                    idTitulo: '42'
+                    tipo: RDC
+                    nome: RDC Pós-fixado
+                    estado: ATIVA
+                    valorAplicado: 1500.0
+                    valorBrutoAtual: 1900.0
+                    jurosAcumulados: 400.0
+                    irEstimado: 80.0
+                    iofEstimado: 0.0
+                    valorLiquidoEstimado: 1820.0
+                    regraTributariaId: RT_EXEMPLO_RDC_REGRESSIVA
+                    rentabilidadeBrutaPeriodo: 0.2667
+                    dataAplicacao: '2025-01-06T16:40:00-03:00'
+                    dataVencimento: '2028-01-06'
+                    dataFimCarencia: '2027-01-06'
+                    elegivelResgate: false
+                    motivoNaoElegivel: PRODUTO_EM_CARENCIA
+                    dataLiberacaoResgate: '2027-01-06'
+                    dataBase: '2026-12-14T10:28:00-03:00'
+                    idadeDadoSegundos: 120
+                  - idOperacao: op_02KABC
+                    idTitulo: '77'
+                    tipo: LCI
+                    nome: LCI Pós-fixada
+                    estado: ATIVA
+                    valorAplicado: 1000.0
+                    valorBrutoAtual: 1100.0
+                    jurosAcumulados: 100.0
+                    irEstimado: 0.0
+                    iofEstimado: 0.0
+                    valorLiquidoEstimado: 1100.0
+                    regraTributariaId: RT_EXEMPLO_LCI_EMISSAO_ATE_2026
+                    rentabilidadeBrutaPeriodo: 0.1
+                    dataAplicacao: '2025-06-02T15:10:00-03:00'
+                    dataVencimento: '2027-06-02'
+                    dataFimCarencia: '2026-06-02'
+                    elegivelResgate: true
+                    motivoNaoElegivel: null
+                    dataLiberacaoResgate: null
+                    dataBase: '2026-12-14T10:28:00-03:00'
+                    idadeDadoSegundos: 120
+                  solicitacoesPendentes:
+                  - idSolicitacao: sol_01JABC
+                    idOperacao: null
+                    tipo: APLICACAO
+                    estado: ACEITA_PENDENTE_LIQUIDACAO
+                    valor: 1000.0
+                    moeda: BRL
+                    previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                    prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                    podeCancelar: true
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_consulta
+  /api/v2/operacoes/{idOperacao}/detalhes:
+    get:
+      tags:
+      - Operações
+      summary: Detalhar operação
+      operationId: detalharOperacao
+      description: Detalhe completo da operação/lote, com datas completas (não só o ano), líquido estimado, elegibilidade
+        e data-base.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IfNoneMatch'
+      - $ref: '#/components/parameters/IdOperacao'
+      responses:
+        '200':
+          description: Detalhe da operação
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/Operacao'
+              example:
+                mensagens:
+                - codigo: OPERACAO_CONCLUIDA
+                  mensagem: Consulta realizada com sucesso.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  idOperacao: op_01JXYZ
+                  idTitulo: '42'
+                  tipo: RDC
+                  nome: RDC Pós-fixado
+                  estado: ATIVA
+                  valorAplicado: 1500.0
+                  valorBrutoAtual: 1900.0
+                  jurosAcumulados: 400.0
+                  irEstimado: 80.0
+                  iofEstimado: 0.0
+                  valorLiquidoEstimado: 1820.0
+                  regraTributariaId: RT_EXEMPLO_RDC_REGRESSIVA
+                  rentabilidadeBrutaPeriodo: 0.2667
+                  dataAplicacao: '2025-01-06T16:40:00-03:00'
+                  dataVencimento: '2028-01-06'
+                  dataFimCarencia: '2027-01-06'
+                  elegivelResgate: false
+                  motivoNaoElegivel: PRODUTO_EM_CARENCIA
+                  dataLiberacaoResgate: '2027-01-06'
+                  dataBase: '2026-12-14T10:28:00-03:00'
+                  idadeDadoSegundos: 120
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_consulta
+  /api/v2/solicitacoes/{idSolicitacao}/linha-do-tempo:
+    get:
+      tags:
+      - Solicitações
+      summary: Consultar linha do tempo da solicitação
+      operationId: consultarLinhaDoTempo
+      description: Rota nova. Estados e eventos da solicitação (e da operação que ela cria ou altera), na mesma
+        leitura para cooperado, cooperativa e suporte, com `podeCancelar` e `prazoCancelamento` quando a solicitação
+        ainda estiver pendente. O caminho usa o `idSolicitacao`, que nasce no aceite; o `idOperacao` aparece na
+        resposta quando já existir.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdSolicitacao'
+      responses:
+        '200':
+          description: Linha do tempo
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/LinhaDoTempoResponse'
+              example:
+                mensagens:
+                - codigo: OPERACAO_CONCLUIDA
+                  mensagem: Consulta realizada com sucesso.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  idSolicitacao: sol_01JABC
+                  idOperacao: op_03LMNO
+                  tipo: APLICACAO
+                  estadoAtual: ATIVA
+                  podeCancelar: false
+                  prazoCancelamento: null
+                  eventos:
+                  - estado: SOLICITADA
+                    dataHora: '2026-12-14T16:50:00-03:00'
+                    previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                    descricao: Aplicação solicitada.
+                  - estado: ACEITA_PENDENTE_LIQUIDACAO
+                    dataHora: '2026-12-14T16:50:05-03:00'
+                    previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                    descricao: Aceita e pendente de liquidação.
+                  - estado: LIQUIDADA_PENDENTE_POSICAO
+                    dataHora: '2026-12-14T16:58:00-03:00'
+                    previsaoLiquidacao: null
+                    descricao: Liquidada; a posição ainda será atualizada.
+                  - estado: ATIVA
+                    dataHora: '2026-12-15T10:30:00-03:00'
+                    previsaoLiquidacao: null
+                    descricao: Ativa na posição, conciliada (horário ilustrativo).
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_consulta
+  /api/v2/cooperativas/{numCooperativa}/contas/{numConta}/movimentacoes:
+    get:
+      tags:
+      - Posição
+      summary: Listar movimentações consolidadas
+      operationId: listarMovimentacoes
+      description: Histórico consolidado por conta, com filtros por produto, tipo, operação, estado e período, e paginação por cursor. A resposta ecoa os filtros aplicados e traz `dataBase`, idade do dado e situação de data freshness.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IfNoneMatch'
+      - $ref: '#/components/parameters/NumCooperativa'
+      - $ref: '#/components/parameters/NumConta'
+      - name: tipo
+        in: query
+        required: false
+        description: Filtro por tipo de movimentação.
+        schema:
+          type: string
+          enum:
+          - APLICACAO
+          - RESGATE
+          - CANCELAMENTO
+          - VENCIMENTO
+      - name: produto
+        in: query
+        required: false
+        description: Filtro por produto.
+        schema:
+          type: string
+          enum:
+          - RDC
+          - LCI
+          - LCA
+      - name: idOperacao
+        in: query
+        required: false
+        description: Filtro por operação (lote).
+        schema:
+          type: string
+      - name: estado
+        in: query
+        required: false
+        description: Filtro por estado da movimentação.
+        schema:
+          type: string
+          enum:
+          - SOLICITADA
+          - EM_VALIDACAO
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA
+          - CANCELADA
+          - REJEITADA
+          - FALHOU
+      - name: dataInicio
+        in: query
+        required: false
+        description: Início do período (data de solicitação), inclusive.
+        schema:
+          type: string
+          format: date
+      - name: dataFim
+        in: query
+        required: false
+        description: Fim do período (data de solicitação), inclusive. Período máximo de 24 meses por consulta (P05).
+        schema:
+          type: string
+          format: date
+      - name: cursor
+        in: query
+        required: false
+        description: Cursor opaco da página anterior.
+        schema:
+          type: string
+      - name: limite
+        in: query
+        required: false
+        description: Itens por página (1 a 100).
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Histórico consolidado
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/MovimentacoesResponse'
+              example:
+                mensagens:
+                - codigo: OPERACAO_CONCLUIDA
+                  mensagem: Consulta realizada com sucesso.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  dataBase: '2026-12-14T10:28:00-03:00'
+                  idadeDadoSegundos: 120
+                  situacaoDataFreshness: DEFASADO
+                  filtrosAplicados:
+                    produto: null
+                    tipo: RESGATE
+                    idOperacao: null
+                    estado: null
+                    dataInicio: null
+                    dataFim: null
+                  itens:
+                  - idMovimentacao: mov_01JDEF
+                    idOperacao: op_02KABC
+                    idSolicitacao: sol_01JGHI
+                    tipo: RESGATE
+                    estado: LIQUIDADA
+                    dataSolicitacao: '2026-12-10T09:15:00-03:00'
+                    dataLiquidacao: '2026-12-10T16:40:00-03:00'
+                    valorBruto: 1200.0
+                    ir: 30.0
+                    iof: 0.0
+                    custos: 0.0
+                    valorLiquido: 1170.0
+                    moeda: BRL
+                  proximoCursor: null
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_consulta
+  /api/v2/titulos/aplicar/pre-validacao:
+    post:
+      tags:
+      - Títulos
+      summary: Pré-validar aplicação
+      operationId: preValidarAplicacao
+      description: 'Rota nova. Valida elegibilidade, mínimo, saldo e janela antes da confirmação, sem movimentar
+        valor. `elegivel: false` retorna HTTP 200 com o motivo em `mensagens[]`.'
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Resultado da pré-validação
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/PreValidacaoAplicacaoResponse'
+              example:
+                mensagens:
+                - codigo: OPERACAO_CONCLUIDA
+                  mensagem: Consulta realizada com sucesso.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  elegivel: true
+                  valor: 1000.0
+                  valorMinimo: 1000.0
+                  valorFaltante: 0.0
+                  moeda: BRL
+                  previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                  prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                  dataFimCarencia: '2027-12-14'
+                  dataVencimento: '2029-12-14'
+                  avisos:
+                  - codigo: CARENCIA_ATE_DATA
+                    mensagem: Resgate disponível somente após o fim da carência, conforme regra do título.
+                  regraTributariaId: RT_EXEMPLO_RDC_REGRESSIVA
+                  versaoRegra: VR_EXEMPLO_001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_aplicacao
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AplicacaoRequest'
+            example:
+              idCliente: cli_exemplo_001
+              numCooperativa: 5001
+              numConta: 10011
+              idTitulo: '42'
+              valor: 1000.0
+  /api/v2/titulos/aplicar:
+    post:
+      tags:
+      - Títulos
+      summary: Aplicar em título
+      operationId: criarAplicacao
+      description: Cria a solicitação de aplicação. HTTP 202 significa aceita e pendente de liquidação — não liquidada.
+        Exige `Idempotency-Key` estável por intenção.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202':
+          description: Aplicação aceita e pendente de liquidação
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/SolicitacaoResponse'
+              example:
+                mensagens:
+                - codigo: SOLICITACAO_ACEITA
+                  mensagem: Aplicação aceita e pendente de liquidação.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  idSolicitacao: sol_01JABC
+                  idOperacao: null
+                  tipo: APLICACAO
+                  estado: ACEITA_PENDENTE_LIQUIDACAO
+                  valor: 1000.0
+                  moeda: BRL
+                  dataHoraSolicitacao: '2026-12-14T16:50:00-03:00'
+                  dataHoraAtualizacao: '2026-12-14T16:50:05-03:00'
+                  previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                  prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                  podeCancelar: true
+                  idCorrelacao: corr_exemplo_001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_aplicacao
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AplicacaoRequest'
+            example:
+              idCliente: cli_exemplo_001
+              numCooperativa: 5001
+              numConta: 10011
+              idTitulo: '42'
+              valor: 1000.0
+  /api/v2/titulos/resgatar/pre-validacao:
+    post:
+      tags:
+      - Títulos
+      summary: Pré-validar resgate
+      operationId: preValidarResgate
+      description: 'Rota nova. Valida carência, elegibilidade e residual antes da confirmação e estima bruto, impostos,
+        custos e líquido. `elegivel: false` retorna HTTP 200 com o motivo em `mensagens[]` (ex.: `PRODUTO_EM_CARENCIA`
+        com `dataLiberacao`).'
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      responses:
+        '200':
+          description: Resultado da pré-validação
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/PreValidacaoResgateResponse'
+              example:
+                mensagens:
+                - codigo: PRODUTO_EM_CARENCIA
+                  mensagem: Este investimento ainda está em carência e não pode ser resgatado agora.
+                  proximoPasso: AGUARDAR_DATA_LIBERACAO
+                  podeTentarNovamente: false
+                  dataLiberacao: '2027-01-06'
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  elegivel: false
+                  valorBruto: null
+                  irEstimado: null
+                  iofEstimado: null
+                  custos: null
+                  valorLiquidoEstimado: null
+                  moeda: BRL
+                  dataBaseCalculo: null
+                  previsaoLiquidacao: null
+                  prazoCancelamento: null
+                  dataLiberacaoResgate: '2027-01-06'
+                  regraTributariaId: RT_EXEMPLO_RDC_REGRESSIVA
+                  versaoRegra: VR_EXEMPLO_001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_resgate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResgateRequest'
+            example:
+              idCliente: cli_exemplo_001
+              numCooperativa: 5001
+              numConta: 10011
+              idOperacao: op_01JXYZ
+              valor: 500.0
+  /api/v2/titulos/resgatar:
+    post:
+      tags:
+      - Títulos
+      summary: Resgatar título
+      operationId: criarResgate
+      description: Cria a solicitação de resgate. HTTP 202 significa aceita e pendente de liquidação. Exige `Idempotency-Key`
+        estável por intenção. Em carência, responde 409 `PRODUTO_EM_CARENCIA` com `dataLiberacao`.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '202':
+          description: Resgate aceito e pendente de liquidação
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/SolicitacaoResponse'
+              example:
+                mensagens:
+                - codigo: SOLICITACAO_ACEITA
+                  mensagem: Resgate aceito e pendente de liquidação.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  idSolicitacao: sol_02KDEF
+                  idOperacao: op_02KABC
+                  tipo: RESGATE
+                  estado: ACEITA_PENDENTE_LIQUIDACAO
+                  valor: 500.0
+                  moeda: BRL
+                  dataHoraSolicitacao: '2026-12-14T11:05:00-03:00'
+                  dataHoraAtualizacao: '2026-12-14T11:05:04-03:00'
+                  previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                  prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                  podeCancelar: true
+                  idCorrelacao: corr_exemplo_001
+        '409':
+          description: Estado ou carência impede o resgate agora
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErroResponse'
+              example:
+                mensagens:
+                - codigo: PRODUTO_EM_CARENCIA
+                  mensagem: Este investimento ainda está em carência e não pode ser resgatado agora.
+                  proximoPasso: AGUARDAR_DATA_LIBERACAO
+                  podeTentarNovamente: false
+                  dataLiberacao: '2027-01-06'
+                  idCorrelacao: corr_exemplo_001
+                resultado: null
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_resgate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResgateRequest'
+            example:
+              idCliente: cli_exemplo_001
+              numCooperativa: 5001
+              numConta: 10011
+              idOperacao: op_02KABC
+              valor: 500.0
+  /api/v2/solicitacoes/{idSolicitacao}/cancelamento:
+    post:
+      tags:
+      - Solicitações
+      summary: Cancelar solicitação pendente
+      operationId: cancelarSolicitacao
+      description: 'Cancela a solicitação pendente indicada no caminho (`idSolicitacao`). Premissa a validar: liquidação
+        até as 17h é a janela de processamento prevista; o cancelamento é aceito até as 17:59 somente se a solicitação
+        ainda não tiver sido liquidada. A corrida é resolvida por transição atômica no servidor — quem gravar primeiro
+        vence. Se já liquidada, responde 409 com o estado final em `resultado` e em `mensagens[]`, e o próximo passo
+        é o resgate conforme a carência. Se ainda pendente, cancela e o valor retorna à conta conforme a regra declarada
+        na documentação técnica. Escopo de escrita conforme o tipo: `investimentos_aplicacao` ou `investimentos_resgate`.'
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdSolicitacao'
+      responses:
+        '200':
+          description: Cancelamento efetivado; estado final CANCELADA
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/SolicitacaoResponse'
+              example:
+                mensagens:
+                - codigo: CANCELAMENTO_EFETIVADO
+                  mensagem: Solicitação cancelada antes da liquidação.
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  idSolicitacao: sol_01JABC
+                  idOperacao: null
+                  tipo: APLICACAO
+                  estado: CANCELADA
+                  valor: 1000.0
+                  moeda: BRL
+                  dataHoraSolicitacao: '2026-12-14T16:50:00-03:00'
+                  dataHoraAtualizacao: '2026-12-14T17:30:00-03:00'
+                  previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                  prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                  podeCancelar: false
+                  idCorrelacao: corr_exemplo_001
+        '409':
+          description: Já liquidada ou fora da janela; traz o estado final
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConflitoCancelamentoResponse'
+              example:
+                mensagens:
+                - codigo: SOLICITACAO_JA_LIQUIDADA
+                  mensagem: A solicitação já foi liquidada e não pode mais ser cancelada.
+                  proximoPasso: SOLICITAR_RESGATE_CONFORME_CARENCIA
+                  podeTentarNovamente: false
+                  estadoFinal: LIQUIDADA_PENDENTE_POSICAO
+                  podeCancelar: false
+                  prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                  idCorrelacao: corr_exemplo_001
+                resultado:
+                  idSolicitacao: sol_01JABC
+                  idOperacao: op_03LMNO
+                  tipo: APLICACAO
+                  estado: LIQUIDADA_PENDENTE_POSICAO
+                  valor: 1000.0
+                  moeda: BRL
+                  dataHoraSolicitacao: '2026-12-14T16:50:00-03:00'
+                  dataHoraAtualizacao: '2026-12-14T16:58:00-03:00'
+                  previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                  prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                  podeCancelar: false
+                  idCorrelacao: corr_exemplo_001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_aplicacao
+      - oauth2:
+        - investimentos_resgate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelamentoRequest'
+            example:
+              idCliente: cli_exemplo_001
+              numCooperativa: 5001
+              numConta: 10011
+  /api/v2/solicitacoes/{idSolicitacao}:
+    get:
+      tags:
+      - Solicitações
+      summary: Consultar solicitação
+      operationId: consultarSolicitacao
+      description: Rota nova. Estado acompanhável da solicitação, com previsão de liquidação, `podeCancelar` e `prazoCancelamento`.
+        No Plano B (o core não envia eventos), a solicitação sem movimento correspondente depois da janela segue
+        em `FALHOU`, com o código `MOVIMENTO_NAO_CONFIRMADO` (proposto) em `mensagens[]` e alerta operacional; nunca
+        vira sucesso presumido.
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdSolicitacao'
+      responses:
+        '200':
+          description: Estado da solicitação
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - mensagens
+                - resultado
+                properties:
+                  mensagens:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Mensagem'
+                  resultado:
+                    $ref: '#/components/schemas/SolicitacaoResponse'
+              examples:
+                aceita:
+                  summary: Solicitação aceita e pendente
+                  value:
+                    mensagens:
+                    - codigo: OPERACAO_CONCLUIDA
+                      mensagem: Consulta realizada com sucesso.
+                      idCorrelacao: corr_exemplo_001
+                    resultado:
+                      idSolicitacao: sol_01JABC
+                      idOperacao: null
+                      tipo: APLICACAO
+                      estado: ACEITA_PENDENTE_LIQUIDACAO
+                      valor: 1000.0
+                      moeda: BRL
+                      dataHoraSolicitacao: '2026-12-14T16:50:00-03:00'
+                      dataHoraAtualizacao: '2026-12-14T16:50:05-03:00'
+                      previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                      prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                      podeCancelar: true
+                      idCorrelacao: corr_exemplo_001
+                falhouPlanoB:
+                  summary: 'Plano B: movimento não confirmado depois da janela (código proposto)'
+                  value:
+                    mensagens:
+                    - codigo: MOVIMENTO_NAO_CONFIRMADO
+                      mensagem: Não encontramos a confirmação da operação depois da janela de liquidação. Já estamos
+                        verificando.
+                      proximoPasso: CONSULTAR_ESTADO_E_SEGUIR_PROXIMO_PASSO
+                      podeTentarNovamente: false
+                      idCorrelacao: corr_exemplo_001
+                    resultado:
+                      idSolicitacao: sol_01JABC
+                      idOperacao: null
+                      tipo: APLICACAO
+                      estado: FALHOU
+                      valor: 1000.0
+                      moeda: BRL
+                      dataHoraSolicitacao: '2026-12-14T16:50:00-03:00'
+                      dataHoraAtualizacao: '2026-12-15T09:00:00-03:00'
+                      previsaoLiquidacao: '2026-12-14T17:00:00-03:00'
+                      prazoCancelamento: '2026-12-14T17:59:00-03:00'
+                      podeCancelar: false
+                      idCorrelacao: corr_exemplo_001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+      security:
+      - oauth2:
+        - investimentos_consulta
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: 'Premissa a validar: `client_credentials` identifica a aplicação cliente (`client_id`, com mTLS
+        como premissa a validar); a identidade do cooperado vem do contexto autenticado do canal/token do usuário
+        final, vinculado a cooperativa e conta. URL de token fictícia, de exemplo do case.'
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.exemplo.siscoop.local/oauth2/token
+          scopes:
+            investimentos_consulta: Consultar títulos disponíveis, posição, operações, movimentações e solicitações
+              (premissa a validar)
+            investimentos_aplicacao: Pré-validar e aplicar em títulos; cancelar solicitação de aplicação (premissa
+              a validar)
+            investimentos_resgate: Pré-validar e resgatar títulos; cancelar solicitação de resgate (premissa a validar)
+  parameters:
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      description: Correlação ponta a ponta entre canal, API, core e suporte. Se ausente, o servidor gera um e o
+        devolve em `idCorrelacao`.
+      schema:
+        type: string
+      example: corr_exemplo_001
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: 'Chave estável por intenção do cooperado: repetir a mesma intenção (retry, timeout) reutiliza
+        a mesma chave; uma nova intenção usa uma nova chave. Nunca gerar uma chave nova a cada tentativa da mesma
+        intenção.'
+      schema:
+        type: string
+        format: uuid
+      example: 11111111-1111-4111-8111-111111111111
+    NumCooperativa:
+      name: numCooperativa
+      in: path
+      required: true
+      description: Número da cooperativa. Deve pertencer ao contexto autenticado; divergência retorna 403.
+      schema:
+        type: integer
+      example: 5001
+    NumConta:
+      name: numConta
+      in: path
+      required: true
+      description: Número da conta. Deve pertencer ao contexto autenticado; divergência retorna 403.
+      schema:
+        type: integer
+      example: 10011
+    IdOperacao:
+      name: idOperacao
+      in: path
+      required: true
+      description: Identificador opaco da operação. Operação de outro cooperado não é revelada (403/404 sem detalhe).
+      schema:
+        type: string
+      example: op_01JXYZ
+    IdSolicitacao:
+      name: idSolicitacao
+      in: path
+      required: true
+      description: Identificador opaco da solicitação.
+      schema:
+        type: string
+      example: sol_01JABC
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      description: '`ETag` recebido na resposta anterior. Se coincidir com o atual, a resposta é `304`, sem corpo.
+        Não vale para solicitações: o estado delas nunca fica preso em cache defasado.'
+      schema:
+        type: string
+      example: '"exemplo-etag-001"'
+  responses:
+    BadRequest:
+      description: Pedido malformado ou campo inválido (`VALOR_INVALIDO`, `CAMPO_OBRIGATORIO_AUSENTE`) ou título
+        inexistente na pré-validação (`PRODUTO_INVALIDO`)
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          examples:
+            valorInvalido:
+              summary: Campo inválido
+              value:
+                mensagens:
+                - codigo: VALOR_INVALIDO
+                  mensagem: Um ou mais campos estão inválidos.
+                  proximoPasso: CORRIGIR_CAMPOS_E_TENTAR_NOVAMENTE
+                  podeTentarNovamente: true
+                  idCorrelacao: corr_exemplo_001
+                resultado: null
+            produtoInvalido:
+              summary: Título inexistente na pré-validação
+              value:
+                mensagens:
+                - codigo: PRODUTO_INVALIDO
+                  mensagem: O título informado não existe ou não está disponível.
+                  proximoPasso: VOLTAR_AO_CATALOGO_ATUALIZADO
+                  podeTentarNovamente: false
+                  idCorrelacao: corr_exemplo_001
+                resultado: null
+    Unauthorized:
+      description: Token ausente, inválido ou expirado
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: NAO_AUTENTICADO
+              mensagem: Sessão ou token inválido.
+              proximoPasso: AUTENTICAR_NOVAMENTE
+              podeTentarNovamente: true
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+    Forbidden:
+      description: Contexto autenticado não corresponde a cooperativa, conta ou cliente informados, ou escopo insuficiente
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: SEM_PERMISSAO
+              mensagem: Você não tem permissão para acessar esta conta ou operação.
+              proximoPasso: VERIFICAR_CONTA_E_PERMISSOES
+              podeTentarNovamente: false
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+    NotFound:
+      description: Recurso não encontrado ou não revelável para este contexto
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: RECURSO_NAO_ENCONTRADO
+              mensagem: Não encontramos o item solicitado.
+              proximoPasso: VERIFICAR_IDENTIFICADOR_OU_CONTATAR_SUPORTE
+              podeTentarNovamente: false
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+    Conflict:
+      description: Estado ou janela impede a ação agora
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: ESTADO_INCOMPATIVEL
+              mensagem: A solicitação não está em um estado que permita esta ação agora.
+              proximoPasso: CONSULTAR_ESTADO_E_SEGUIR_PROXIMO_PASSO
+              podeTentarNovamente: false
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+    Unprocessable:
+      description: Regra de negócio não atendida
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: REGRA_DE_NEGOCIO_NAO_ATENDIDA
+              mensagem: A solicitação não atende a uma regra do produto ou da conta.
+              proximoPasso: AJUSTAR_SOLICITACAO_CONFORME_MENSAGEM
+              podeTentarNovamente: true
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+    TooManyRequests:
+      description: Limite de requisições excedido
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: MUITAS_REQUISICOES
+              mensagem: Muitas requisições em pouco tempo. Aguarde e tente novamente.
+              proximoPasso: AGUARDAR_E_TENTAR_NOVAMENTE
+              podeTentarNovamente: true
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/RetryAfter'
+    ServiceUnavailable:
+      description: Falha temporária; retry seguro com a mesma Idempotency-Key nas escritas
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+            - mensagens
+            - resultado
+            properties:
+              mensagens:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mensagem'
+              resultado:
+                nullable: true
+                type: object
+          example:
+            mensagens:
+            - codigo: SERVICO_INDISPONIVEL
+              mensagem: Serviço temporariamente indisponível.
+              proximoPasso: TENTAR_NOVAMENTE_MAIS_TARDE
+              podeTentarNovamente: true
+              idCorrelacao: corr_exemplo_001
+            resultado: null
+    NotModified:
+      description: 'Sem alteração: o `ETag` enviado em `If-None-Match` coincide com o atual. Resposta sem corpo;
+        o canal reaproveita a representação guardada com a mesma `dataBase`.'
+      headers:
+        ETag:
+          $ref: '#/components/headers/ETag'
+  schemas:
+    Mensagem:
+      type: object
+      required:
+      - codigo
+      - mensagem
+      description: Mensagem do envelope único. Em erro, carrega o código semântico e o próximo passo acionável.
+      properties:
+        codigo:
+          type: string
+          description: Código semântico estável, sempre string.
+          example: PRODUTO_EM_CARENCIA
+        mensagem:
+          type: string
+          description: Mensagem legível para o cooperado, sem jargão interno.
+          example: Este investimento ainda está em carência.
+        proximoPasso:
+          type: string
+          nullable: true
+          description: Próximo passo acionável para o canal/cooperado.
+          example: AGUARDAR_DATA_LIBERACAO
+        podeTentarNovamente:
+          type: boolean
+          description: Se repetir a mesma solicitação pode funcionar (retry seguro).
+        dataLiberacao:
+          type: string
+          format: date
+          nullable: true
+          description: Data em que a ação passa a ser possível, quando aplicável.
+          example: '2027-01-06'
+        estadoFinal:
+          type: string
+          nullable: true
+          description: 'Estado final da solicitação quando a resposta encerra uma corrida (ex.: cancelamento × liquidação).
+            Aplicação já liquidada: `LIQUIDADA_PENDENTE_POSICAO` ou, se já posicionada, `ATIVA`; resgate liquidado:
+            `LIQUIDADA`.'
+          example: LIQUIDADA_PENDENTE_POSICAO
+        podeCancelar:
+          type: boolean
+          nullable: true
+          description: Se ainda é possível cancelar, no estado final informado.
+        prazoCancelamento:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Prazo limite de cancelamento (premissa: 17:59 do dia da solicitação, se ainda não liquidada).'
+        idCorrelacao:
+          type: string
+          description: Correlação para suporte e auditoria.
+          example: corr_exemplo_001
+    ErroResponse:
+      type: object
+      required:
+      - mensagens
+      - resultado
+      description: 'Envelope único de erro: `resultado` é `null`, exceto no conflito de cancelamento, em que traz
+        o estado final da solicitação para encerrar a corrida sem nova consulta.'
+      properties:
+        mensagens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mensagem'
+        resultado:
+          type: object
+          nullable: true
+          additionalProperties: true
+    ConflitoCancelamentoResponse:
+      type: object
+      required:
+      - mensagens
+      - resultado
+      description: 'Envelope de erro do conflito de cancelamento: `resultado` traz o estado final da solicitação
+        (exceção ao `resultado: null` dos demais erros).'
+      properties:
+        mensagens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mensagem'
+        resultado:
+          $ref: '#/components/schemas/SolicitacaoResponse'
+    ContextoCliente:
+      type: object
+      required:
+      - idCliente
+      - numCooperativa
+      - numConta
+      description: Contexto do cooperado. O servidor valida os três campos contra o contexto autenticado do canal/token
+        do usuário final; divergência retorna 403.
+      properties:
+        idCliente:
+          type: string
+          description: Identificador do cliente, como no case.
+          example: cli_exemplo_001
+        numCooperativa:
+          type: integer
+          example: 5001
+        numConta:
+          type: integer
+          example: 10011
+    TitulosDisponiveisRequest:
+      allOf:
+      - $ref: '#/components/schemas/ContextoCliente'
+      description: Corpo obrigatório. Mantém o `idCliente` do case e acrescenta cooperativa e conta porque elegibilidade,
+        disponibilidade e mínimo podem variar por cooperativa/conta; sem esse contexto, `elegivel` seria inexplicável.
+    AplicacaoRequest:
+      type: object
+      required:
+      - idCliente
+      - numCooperativa
+      - numConta
+      - idTitulo
+      - valor
+      properties:
+        idCliente:
+          type: string
+          example: cli_exemplo_001
+        numCooperativa:
+          type: integer
+          example: 5001
+        numConta:
+          type: integer
+          example: 10011
+        idTitulo:
+          type: string
+          description: Identificador do título, como retornado em títulos disponíveis.
+          example: '42'
+        valor:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          description: Valor da aplicação em BRL.
+          example: 1000.0
+    ResgateRequest:
+      type: object
+      required:
+      - idCliente
+      - numCooperativa
+      - numConta
+      - idOperacao
+      - valor
+      properties:
+        idCliente:
+          type: string
+          example: cli_exemplo_001
+        numCooperativa:
+          type: integer
+          example: 5001
+        numConta:
+          type: integer
+          example: 10011
+        idOperacao:
+          type: string
+          example: op_02KABC
+        valor:
+          type: number
+          minimum: 0
+          exclusiveMinimum: true
+          description: Valor bruto do resgate em BRL; o líquido estimado vem na pré-validação.
+          example: 500.0
+    CancelamentoRequest:
+      type: object
+      required:
+      - idCliente
+      - numCooperativa
+      - numConta
+      description: Contexto do cooperado, conferido contra a identidade autenticada. A solicitação a cancelar é
+        a do caminho (`idSolicitacao`).
+      properties:
+        idCliente:
+          type: string
+          example: cli_exemplo_001
+        numCooperativa:
+          type: integer
+          example: 5001
+        numConta:
+          type: integer
+          example: 10011
+    Garantia:
+      type: object
+      description: Garantia aplicável ao instrumento. O limite do FGCoop é premissa a validar contra o regulamento
+        vigente e a elegibilidade do instrumento.
+      properties:
+        tipo:
+          type: string
+          example: FGCOOP
+        limite:
+          type: number
+          description: Limite de cobertura da premissa (R$ 250 mil por CPF/CNPJ por instituição), a validar.
+          example: 250000.0
+        observacao:
+          type: string
+    TituloDisponivel:
+      type: object
+      properties:
+        idTitulo:
+          type: string
+          example: '42'
+        tipo:
+          type: string
+          enum:
+          - RDC
+          - LCI
+          - LCA
+        nome:
+          type: string
+          example: RDC Pós-fixado
+        emissor:
+          type: string
+        valorMinimo:
+          type: number
+          example: 1000.0
+        moeda:
+          type: string
+          example: BRL
+        indexador:
+          type: string
+          example: CDI
+        percentualIndexador:
+          type: number
+          description: 'Decimal: 1.00 = 100% do indexador.'
+          example: 1.0
+        taxaBrutaAnual:
+          type: number
+          nullable: true
+          description: Somente para pré-fixado; `null` em pós-fixado.
+          example: null
+        prazoMeses:
+          type: integer
+          example: 36
+        carenciaMeses:
+          type: integer
+          example: 12
+        dataVencimentoEstimada:
+          type: string
+          format: date
+          description: Estimada se a aplicação ocorrer na data-base da resposta; a data definitiva vem na pré-validação/aceite.
+        dataFimCarenciaEstimada:
+          type: string
+          format: date
+          description: Estimada se a aplicação ocorrer na data-base da resposta.
+        liquidezAposCarencia:
+          type: boolean
+        tributacao:
+          type: string
+          example: IR_REGRESSIVO_E_IOF_SE_APLICAVEL
+        regraTributariaId:
+          type: string
+          description: Identificador da regra tributária aplicável, versionada pela data de emissão/integralização
+            (P17). Valores de exemplo, ilustrativos.
+          example: RT_EXEMPLO_RDC_REGRESSIVA
+        versaoRegra:
+          type: string
+          nullable: true
+          description: 'Versão da regra de produto usada no catálogo e na pré-validação (CA-US6-06): a prévia usa
+            a mesma versão que o catálogo mostrou. Valor de exemplo, ilustrativo; o formato é definido pelo dono
+            do cadastro de regras.'
+          example: VR_EXEMPLO_001
+        custos:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        garantia:
+          $ref: '#/components/schemas/Garantia'
+        riscoResumo:
+          type: string
+        janelaLiquidacao:
+          type: string
+          example: ATE_17H_DIA_UTIL
+        elegivel:
+          type: boolean
+          description: Elegibilidade para o contexto (cliente, cooperativa e conta) informado.
+        motivoNaoElegivel:
+          type: string
+          nullable: true
+          example: TITULO_INDISPONIVEL_NA_COOPERATIVA
+    TitulosDisponiveisResponse:
+      type: object
+      properties:
+        dataBase:
+          type: string
+          format: date-time
+        idadeDadoSegundos:
+          type: integer
+          description: Idade/defasagem do dado (data age/lag) em segundos.
+        situacaoDataFreshness:
+          type: string
+          enum:
+          - ATUALIZADO
+          - DEFASADO
+          - DESCONHECIDO
+          description: Situação de data freshness do catálogo servido.
+        titulos:
+          type: array
+          items:
+            $ref: '#/components/schemas/TituloDisponivel'
+    Operacao:
+      type: object
+      description: 'Operação/lote com número em contexto: bruto, líquido estimado, impostos, datas completas, elegibilidade
+        e data-base. Elegibilidade é eixo separado do estado do ciclo de vida.'
+      properties:
+        idOperacao:
+          type: string
+          example: op_01JXYZ
+        idTitulo:
+          type: string
+          example: '42'
+        tipo:
+          type: string
+          enum:
+          - RDC
+          - LCI
+          - LCA
+        nome:
+          type: string
+        estado:
+          type: string
+          enum:
+          - SOLICITADA
+          - EM_VALIDACAO
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA_PENDENTE_POSICAO
+          - ATIVA
+          - ENCERRADA
+          - CANCELADA
+          - REJEITADA
+          - FALHOU
+        valorAplicado:
+          type: number
+        valorBrutoAtual:
+          type: number
+        jurosAcumulados:
+          type: number
+          description: valorBrutoAtual − valorAplicado, no exemplo.
+        irEstimado:
+          type: number
+        iofEstimado:
+          type: number
+        valorLiquidoEstimado:
+          type: number
+          description: 'Estimativa na data-base: bruto − IR estimado − IOF estimado − custos, quando houver.'
+        rentabilidadeBrutaPeriodo:
+          type: number
+          description: Decimal no período (0.2667 = 26,67%).
+        regraTributariaId:
+          type: string
+          description: Regra tributária do lote, gravada na aplicação a partir da data de emissão/integralização
+            (P17). O lote guarda a regra com que nasceu e nunca é recalculado com regra nova. Valores de exemplo,
+            ilustrativos.
+          example: RT_EXEMPLO_LCI_EMISSAO_ATE_2026
+        dataAplicacao:
+          type: string
+          format: date-time
+        dataVencimento:
+          type: string
+          format: date
+        dataFimCarencia:
+          type: string
+          format: date
+        elegivelResgate:
+          type: boolean
+        motivoNaoElegivel:
+          type: string
+          nullable: true
+          example: PRODUTO_EM_CARENCIA
+        dataLiberacaoResgate:
+          type: string
+          format: date
+          nullable: true
+        dataBase:
+          type: string
+          format: date-time
+        idadeDadoSegundos:
+          type: integer
+          description: Idade/defasagem do dado (data age/lag) em segundos.
+    SolicitacaoResumo:
+      type: object
+      properties:
+        idSolicitacao:
+          type: string
+        idOperacao:
+          type: string
+          nullable: true
+        tipo:
+          type: string
+          enum:
+          - APLICACAO
+          - RESGATE
+          - CANCELAMENTO
+        estado:
+          type: string
+          enum: &id001
+          - SOLICITADA
+          - EM_VALIDACAO
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA
+          - LIQUIDADA_PENDENTE_POSICAO
+          - ATIVA
+          - CANCELADA
+          - REJEITADA
+          - FALHOU
+          description: 'Resgate liquidado: `LIQUIDADA`. Aplicação liquidada: `LIQUIDADA_PENDENTE_POSICAO` até a
+            posição ser atualizada e conciliada, e `ATIVA` depois.'
+        valor:
+          type: number
+        moeda:
+          type: string
+          example: BRL
+        previsaoLiquidacao:
+          type: string
+          format: date-time
+        prazoCancelamento:
+          type: string
+          format: date-time
+          nullable: true
+        podeCancelar:
+          type: boolean
+    PosicaoResponse:
+      type: object
+      description: Posição consolidada. Solicitações pendentes aparecem separadas e não entram no resumo, para não
+        duplicar saldo. O resumo é a soma das operações listadas.
+      properties:
+        numCooperativa:
+          type: integer
+        numConta:
+          type: integer
+        dataBase:
+          type: string
+          format: date-time
+        idadeDadoSegundos:
+          type: integer
+          description: Idade/defasagem do dado (data age/lag) em segundos.
+        situacaoDataFreshness:
+          type: string
+          enum:
+          - ATUALIZADO
+          - DEFASADO
+          - DESCONHECIDO
+        estadoPosicao:
+          type: string
+          enum:
+          - SEM_POSICAO_FINAL
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA_PENDENTE_POSICAO
+          - EM_CONCILIACAO
+          - ATUALIZADA
+          - DESATUALIZADA
+          - DIVERGENTE
+          - INDISPONIVEL
+          description: 'Estado da posição exibida (máquina de posição, data freshness e conciliação). Eixo distinto de `situacaoDataFreshness`, que mede só a idade do dado: `DESATUALIZADA` corresponde a `DEFASADO`.'
+        resumo:
+          type: object
+          properties:
+            valorAplicado:
+              type: number
+            valorBrutoAtual:
+              type: number
+            valorLiquidoEstimado:
+              type: number
+            moeda:
+              type: string
+              example: BRL
+        operacoes:
+          type: array
+          items:
+            $ref: '#/components/schemas/Operacao'
+        solicitacoesPendentes:
+          type: array
+          items:
+            $ref: '#/components/schemas/SolicitacaoResumo'
+    Evento:
+      type: object
+      properties:
+        estado:
+          type: string
+          enum:
+          - SOLICITADA
+          - EM_VALIDACAO
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA
+          - CANCELADA
+          - REJEITADA
+          - FALHOU
+          - ATIVA
+          - LIQUIDADA_PENDENTE_POSICAO
+          - ENCERRADA
+        dataHora:
+          type: string
+          format: date-time
+        previsaoLiquidacao:
+          type: string
+          format: date-time
+          nullable: true
+        descricao:
+          type: string
+          nullable: true
+    LinhaDoTempoResponse:
+      type: object
+      properties:
+        idSolicitacao:
+          type: string
+          example: sol_01JABC
+        idOperacao:
+          type: string
+          nullable: true
+          description: Nulo até a solicitação gerar ou alterar uma operação.
+          example: op_03LMNO
+        tipo:
+          type: string
+          enum:
+          - APLICACAO
+          - RESGATE
+          - CANCELAMENTO
+        estadoAtual:
+          type: string
+          enum:
+          - SOLICITADA
+          - EM_VALIDACAO
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA
+          - LIQUIDADA_PENDENTE_POSICAO
+          - ATIVA
+          - ENCERRADA
+          - CANCELADA
+          - REJEITADA
+          - FALHOU
+        podeCancelar:
+          type: boolean
+        prazoCancelamento:
+          type: string
+          format: date-time
+          nullable: true
+        eventos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evento'
+      description: Linha do tempo da solicitação. O `estadoAtual` segue a máquina da solicitação (e, na aplicação,
+        a da operação).
+    Movimentacao:
+      type: object
+      properties:
+        idMovimentacao:
+          type: string
+        idOperacao:
+          type: string
+        idSolicitacao:
+          type: string
+          nullable: true
+        tipo:
+          type: string
+          enum:
+          - APLICACAO
+          - RESGATE
+          - CANCELAMENTO
+          - VENCIMENTO
+        estado:
+          type: string
+          enum:
+          - SOLICITADA
+          - EM_VALIDACAO
+          - ACEITA_PENDENTE_LIQUIDACAO
+          - LIQUIDADA
+          - CANCELADA
+          - REJEITADA
+          - FALHOU
+        dataSolicitacao:
+          type: string
+          format: date-time
+        dataLiquidacao:
+          type: string
+          format: date-time
+          nullable: true
+        valorBruto:
+          type: number
+        ir:
+          type: number
+        iof:
+          type: number
+        custos:
+          type: number
+        valorLiquido:
+          type: number
+          description: valorBruto − ir − iof − custos.
+        moeda:
+          type: string
+          example: BRL
+    MovimentacoesResponse:
+      type: object
+      properties:
+        dataBase:
+          type: string
+          format: date-time
+          description: Data-base do histórico servido.
+        idadeDadoSegundos:
+          type: integer
+          description: Idade/defasagem do dado (data age/lag) em segundos.
+        situacaoDataFreshness:
+          type: string
+          enum:
+          - ATUALIZADO
+          - DEFASADO
+          - DESCONHECIDO
+        filtrosAplicados:
+          type: object
+          description: Eco dos filtros aplicados na consulta; filtro não informado vem nulo.
+          properties:
+            produto:
+              type: string
+              nullable: true
+              enum:
+              - RDC
+              - LCI
+              - LCA
+              - null
+            tipo:
+              type: string
+              nullable: true
+            idOperacao:
+              type: string
+              nullable: true
+            estado:
+              type: string
+              nullable: true
+            dataInicio:
+              type: string
+              format: date
+              nullable: true
+            dataFim:
+              type: string
+              format: date
+              nullable: true
+        itens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Movimentacao'
+        proximoCursor:
+          type: string
+          nullable: true
+    Aviso:
+      type: object
+      required:
+      - codigo
+      - mensagem
+      properties:
+        codigo:
+          type: string
+          example: CARENCIA_ATE_DATA
+        mensagem:
+          type: string
+    PreValidacaoAplicacaoResponse:
+      type: object
+      description: 'Resultado da pré-validação. `elegivel: false` é resultado esperado (HTTP 200), com o motivo
+        em `mensagens[]`; erros de pedido/autorização usam o envelope de erro com o HTTP correspondente.'
+      properties:
+        elegivel:
+          type: boolean
+        valor:
+          type: number
+          description: Valor informado pelo cooperado.
+        valorMinimo:
+          type: number
+          nullable: true
+          description: 'Valor mínimo do título no contexto; presente também quando `elegivel: false` por `ABAIXO_DO_MINIMO`.'
+        valorFaltante:
+          type: number
+          nullable: true
+          description: Quanto falta para o mínimo (`valorMinimo` − `valor`); zero ou nulo quando o valor já atinge o mínimo.
+        moeda:
+          type: string
+          example: BRL
+        previsaoLiquidacao:
+          type: string
+          format: date-time
+          nullable: true
+        prazoCancelamento:
+          type: string
+          format: date-time
+          nullable: true
+        dataFimCarencia:
+          type: string
+          format: date
+          nullable: true
+        dataVencimento:
+          type: string
+          format: date
+          nullable: true
+        avisos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Aviso'
+        regraTributariaId:
+          type: string
+          nullable: true
+          description: Regra tributária aplicada na prévia, pela data prevista de emissão/integralização (P17).
+            Nulo quando não há regra confirmada. Valores de exemplo, ilustrativos.
+        versaoRegra:
+          type: string
+          nullable: true
+          description: 'Versão da regra de produto usada no catálogo e na pré-validação (CA-US6-06): a prévia usa
+            a mesma versão que o catálogo mostrou. Valor de exemplo, ilustrativo; o formato é definido pelo dono
+            do cadastro de regras.'
+          example: VR_EXEMPLO_001
+    PreValidacaoResgateResponse:
+      type: object
+      description: 'Resultado da pré-validação. `elegivel: false` é resultado esperado (HTTP 200), com o motivo
+        em `mensagens[]` (em carência: `PRODUTO_EM_CARENCIA`, com `dataLiberacao`); quando elegível, traz bruto,
+        impostos, custos e líquido estimado com data-base do cálculo.'
+      properties:
+        elegivel:
+          type: boolean
+        valorBruto:
+          type: number
+          nullable: true
+        irEstimado:
+          type: number
+          nullable: true
+        iofEstimado:
+          type: number
+          nullable: true
+        custos:
+          type: number
+          nullable: true
+        valorLiquidoEstimado:
+          type: number
+          nullable: true
+          description: valorBruto − irEstimado − iofEstimado − custos.
+        moeda:
+          type: string
+          example: BRL
+        dataBaseCalculo:
+          type: string
+          format: date-time
+          nullable: true
+        previsaoLiquidacao:
+          type: string
+          format: date-time
+          nullable: true
+        prazoCancelamento:
+          type: string
+          format: date-time
+          nullable: true
+        dataLiberacaoResgate:
+          type: string
+          format: date
+          nullable: true
+        regraTributariaId:
+          type: string
+          nullable: true
+          description: Regra tributária do lote resgatado, usada no cálculo de IR/IOF da prévia (P17). Valores de
+            exemplo, ilustrativos.
+        versaoRegra:
+          type: string
+          nullable: true
+          description: 'Versão da regra de produto usada no catálogo e na pré-validação (CA-US6-06): a prévia usa
+            a mesma versão que o catálogo mostrou. Valor de exemplo, ilustrativo; o formato é definido pelo dono
+            do cadastro de regras.'
+          example: VR_EXEMPLO_001
+    SolicitacaoResponse:
+      type: object
+      description: 'Solicitação acompanhável: estado, previsão de liquidação e possibilidade/prazo de cancelamento.
+        Aceite não é liquidação.'
+      properties:
+        idSolicitacao:
+          type: string
+          example: sol_01JABC
+        idOperacao:
+          type: string
+          nullable: true
+        tipo:
+          type: string
+          enum:
+          - APLICACAO
+          - RESGATE
+          - CANCELAMENTO
+        estado:
+          type: string
+          enum: *id001
+          example: ACEITA_PENDENTE_LIQUIDACAO
+          description: 'Resgate liquidado: `LIQUIDADA`. Aplicação liquidada: `LIQUIDADA_PENDENTE_POSICAO` até a
+            posição ser atualizada e conciliada, e `ATIVA` depois.'
+        valor:
+          type: number
+        moeda:
+          type: string
+          example: BRL
+        dataHoraSolicitacao:
+          type: string
+          format: date-time
+        dataHoraAtualizacao:
+          type: string
+          format: date-time
+        previsaoLiquidacao:
+          type: string
+          format: date-time
+          nullable: true
+        prazoCancelamento:
+          type: string
+          format: date-time
+          nullable: true
+          description: 'Premissa: 17:59 do dia da solicitação, válido somente se ainda não liquidada.'
+        podeCancelar:
+          type: boolean
+        idCorrelacao:
+          type: string
+  headers:
+    RetryAfter:
+      description: Segundos até a próxima tentativa. O limite que dispara o `429` é o parâmetro `P14`, ainda sem
+        valor confirmado; o canal faz backoff e repete com a mesma `Idempotency-Key` nas escritas.
+      schema:
+        type: integer
+        minimum: 0
+    ETag:
+      description: Validador da representação, derivado da `dataBase` e do conteúdo (o algoritmo não é especificado
+        nesta proposta). O canal o devolve em `If-None-Match`.
+      schema:
+        type: string
+      example: '"exemplo-etag-001"'
+security:
+- oauth2:
+  - investimentos_consulta

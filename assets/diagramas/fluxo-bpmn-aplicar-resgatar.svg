@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2085.0 816" width="2085.0" height="816" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" role="img" aria-label="Fluxo BPMN de aplicar ou resgatar em 15 passos: piscina do cooperado e piscina da plataforma Sicoob, com quatro raias, quatro fases, um evento de borda de cancelamento no passo 11 e um subprocesso de evento chamado Plano B">
+<defs>
+<marker id="bp-sq" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#587a82"/></marker>
+<marker id="bp-me" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1L9.5 5L1 9z" fill="#fff" stroke="#6f9bc2" stroke-width="1.3" stroke-linejoin="round"/></marker>
+<marker id="bp-ms" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7"><circle cx="5" cy="5" r="3.2" fill="#fff" stroke="#6f9bc2" stroke-width="1.3"/></marker>
+</defs>
+<rect width="2085.0" height="816" fill="#fff"/>
+<rect x="132" y="16" width="578.0" height="34" rx="7" fill="#cfe6e1"/>
+<text x="421.0" y="33.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="421.0" dy="0.0">Fase 1 · Escolher e conferir</tspan></text>
+<rect x="713.0" y="16" width="655.0" height="34" rx="7" fill="#cfe6e1"/>
+<text x="1040.5" y="33.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1040.5" dy="0.0">Fase 2 · Pedir e registrar</tspan></text>
+<rect x="1374.0" y="16" width="134.5" height="34" rx="7" fill="#cfe6e1"/>
+<text x="1441.25" y="33.0" font-size="10.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1441.25" dy="0.0">Fase 3 · Acompanhar</tspan></text>
+<rect x="1514.5" y="16" width="554.5" height="34" rx="7" fill="#cfe6e1"/>
+<text x="1791.75" y="33.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1791.75" dy="0.0">Fase 4 · Liquidar e conferir</tspan></text>
+<rect x="16" y="58" width="2053.0" height="180" fill="#fff" stroke="#a9cdc7" stroke-width="1.5" rx="5"/>
+<rect x="16" y="58" width="28" height="180" fill="#a9cdc7" rx="5"/>
+<text transform="translate(30,148.0) rotate(-90)" font-size="12" font-weight="700" fill="#27464e" text-anchor="middle" dominant-baseline="central">Cooperado</text>
+<rect x="16" y="328" width="2053.0" height="472" fill="#fff" stroke="#a9cdc7" stroke-width="1.5" rx="5"/>
+<rect x="16" y="328" width="28" height="472" fill="#a9cdc7" rx="5"/>
+<text transform="translate(30,564.0) rotate(-90)" font-size="12" font-weight="700" fill="#27464e" text-anchor="middle" dominant-baseline="central">Plataforma Sicoob</text>
+<rect x="44" y="328" width="88" height="118" fill="#e8f2f0" stroke="#a9cdc7" stroke-width="1"/>
+<text x="88.0" y="387.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="88.0" dy="0.0">Canal digital</tspan></text>
+<rect x="44" y="446" width="2025.0" height="118" fill="#f5faf9"/>
+<rect x="44" y="446" width="88" height="118" fill="#e8f2f0" stroke="#a9cdc7" stroke-width="1"/>
+<text x="88.0" y="505.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="88.0" dy="0.0">API v2</tspan></text>
+<rect x="44" y="564" width="88" height="118" fill="#e8f2f0" stroke="#a9cdc7" stroke-width="1"/>
+<text x="88.0" y="609.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="88.0" dy="0.0">Sistema</tspan><tspan x="88.0" dy="14.0">central e</tspan><tspan x="88.0" dy="14.0">liquidação</tspan></text>
+<rect x="44" y="682" width="2025.0" height="118" fill="#f5faf9"/>
+<rect x="44" y="682" width="88" height="118" fill="#e8f2f0" stroke="#a9cdc7" stroke-width="1"/>
+<text x="88.0" y="734.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="88.0" dy="0.0">Suporte e</tspan><tspan x="88.0" dy="14.0">cooperativa</tspan></text>
+<rect x="44" y="58" width="88" height="180" fill="#e8f2f0" stroke="#a9cdc7" stroke-width="1"/>
+<text x="88.0" y="148.0" font-size="11.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="88.0" dy="0.0">Cooperado</tspan></text>
+<rect x="172.0" y="147.0" width="112" height="62" rx="8" fill="#edf3fa" stroke="#86a4c4" stroke-width="1.5"/>
+<g transform="translate(273.0,157.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle cx="0" cy="-2.5" r="2.6"/><path d="M-4.5 5c0-4 2-5.5 4.5-5.5s4.5 1.5 4.5 5.5z"/></g>
+<circle cx="173.0" cy="148.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="173.0" y="148.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+<text x="228" y="174.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="228" dy="0.0">Escolhe a</tspan><tspan x="228" dy="13.4">operação</tspan></text>
+<rect x="404.0" y="147.0" width="112" height="62" rx="8" fill="#edf3fa" stroke="#86a4c4" stroke-width="1.5"/>
+<g transform="translate(505.0,157.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle cx="0" cy="-2.5" r="2.6"/><path d="M-4.5 5c0-4 2-5.5 4.5-5.5s4.5 1.5 4.5 5.5z"/></g>
+<circle cx="405.0" cy="148.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="405.0" y="148.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+<text x="460" y="174.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="460" dy="0.0">Informa</tspan><tspan x="460" dy="13.4">o valor</tspan></text>
+<rect x="724.0" y="147.0" width="112" height="62" rx="8" fill="#edf3fa" stroke="#86a4c4" stroke-width="1.5"/>
+<g transform="translate(825.0,157.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle cx="0" cy="-2.5" r="2.6"/><path d="M-4.5 5c0-4 2-5.5 4.5-5.5s4.5 1.5 4.5 5.5z"/></g>
+<circle cx="725.0" cy="148.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="725.0" y="148.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">6</text>
+<text x="780" y="174.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="780" dy="0.0">Confirma</tspan><tspan x="780" dy="13.4">a operação</tspan></text>
+<rect x="1388.0" y="147.0" width="112" height="62" rx="8" fill="#edf3fa" stroke="#86a4c4" stroke-width="1.5"/>
+<g transform="translate(1489.0,157.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle cx="0" cy="-2.5" r="2.6"/><path d="M-4.5 5c0-4 2-5.5 4.5-5.5s4.5 1.5 4.5 5.5z"/></g>
+<circle cx="1389.0" cy="148.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="1389.0" y="148.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">11</text>
+<text x="1444.0" y="174.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1444.0" dy="0.0">Acompanha</tspan><tspan x="1444.0" dy="13.4">a fase</tspan></text>
+<circle cx="1909.0" cy="178" r="15" fill="#fff" stroke="#587a82" stroke-width="1.5"/><circle cx="1909.0" cy="178" r="11.5" fill="none" stroke="#587a82" stroke-width="1.2"/>
+<g transform="translate(1909.0,178)" fill="none" stroke="#587a82" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<circle cx="2014.0" cy="178" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<text x="2014.0" y="210.0" font-size="10.5" text-anchor="middle" font-weight="400" fill="#5d7479" dominant-baseline="central"><tspan x="2014.0" dy="0.0">Fim</tspan></text>
+<path d="M284 178 L404 178" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M516 178 L724 178" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M836 178 L1388.0 178" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1500.0 178 L1894.0 178" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1924.0 178 L1999.0 178" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<circle cx="228" cy="387" r="15" fill="#d9ecb9" stroke="#7ea04e" stroke-width="1.5"/>
+<g transform="translate(228,387)" fill="none" stroke="#5c8a2a" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<rect x="288.0" y="356.0" width="112" height="62" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(389.0,366.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="289.0" cy="357.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="289.0" y="357.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+<text x="344" y="383.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="344" dy="0.0">Mostra as</tspan><tspan x="344" dy="13.4">regras</tspan></text>
+<circle cx="460" cy="387" r="15" fill="#fff" stroke="#587a82" stroke-width="1.5"/><circle cx="460" cy="387" r="11.5" fill="none" stroke="#587a82" stroke-width="1.2"/>
+<g transform="translate(460,387)" fill="none" stroke="#587a82" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<rect x="520.0" y="356.0" width="112" height="62" rx="8" fill="#fdf0f3" stroke="#dc9aad" stroke-width="1.5"/>
+<g transform="translate(621.0,366.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="521.0" cy="357.0" r="9.5" fill="#d98199" stroke="#fff" stroke-width="1.5"/>
+<text x="521.0" y="357.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">5</text>
+<text x="576" y="383.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="576" dy="0.0">Explica o motivo</tspan><tspan x="576" dy="13.4">e o próximo passo</tspan></text>
+<circle cx="681" cy="387" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<g transform="translate(681,387)" fill="none" stroke="#8e8ac9" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<text x="681" y="412.6" font-size="10.5" text-anchor="middle" font-weight="400" fill="#5d7479" dominant-baseline="central"><tspan x="681" dy="0.0">Volta ao</tspan><tspan x="681" dy="12.8">passo 3</tspan></text>
+<rect x="1178.0" y="356.0" width="112" height="62" rx="8" fill="#fdf0f3" stroke="#dc9aad" stroke-width="1.5"/>
+<g transform="translate(1279.0,366.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="1179.0" cy="357.0" r="9.5" fill="#d98199" stroke="#fff" stroke-width="1.5"/>
+<text x="1179.0" y="357.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">9</text>
+<text x="1234.0" y="383.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1234.0" dy="0.0">Mostra o motivo</tspan><tspan x="1234.0" dy="13.4">da recusa</tspan></text>
+<circle cx="1339.0" cy="387" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<g transform="translate(1339.0,387)" fill="none" stroke="#8e8ac9" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<rect x="1388.0" y="353.0" width="112" height="68" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(1489.0,363.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="1389.0" cy="354.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="1389.0" y="354.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">10</text>
+<text x="1444.0" y="379.7" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1444.0" dy="0.0">Mostra</tspan><tspan x="1444.0" dy="13.4">“Aguardando</tspan><tspan x="1444.0" dy="13.4">liquidação”</tspan></text>
+<rect x="1853.0" y="356.0" width="112" height="62" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(1954.0,366.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="1854.0" cy="357.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="1854.0" y="357.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">14</text>
+<text x="1909.0" y="383.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1909.0" dy="0.0">Mostra a posição</tspan><tspan x="1909.0" dy="13.4">atualizada</tspan></text>
+<circle cx="2014.0" cy="387" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<text x="2014.0" y="419.0" font-size="10.5" text-anchor="middle" font-weight="400" fill="#5d7479" dominant-baseline="central"><tspan x="2014.0" dy="0.0">Concluído</tspan></text>
+<path d="M243 387 L288 387" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M400 387 L445 387" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M632 387 L666 387" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1290.0 387 L1324.0 387" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1965.0 387 L1999.0 387" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<rect x="396.0" y="463.0" width="128" height="84" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(513.0,473.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="397.0" cy="464.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="397.0" y="464.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">4</text>
+<text x="460" y="485.2" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="460" dy="0.0">Conferir valor,</tspan><tspan x="460" dy="13.4">saldo, janela</tspan><tspan x="460" dy="13.4">e elegibilidade</tspan><tspan x="460" dy="13.4">(no resgate,</tspan><tspan x="460" dy="13.4">carência)</tspan></text>
+<path d="M576 479L602 505L576 531L550 505Z" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M568 497L584 513M584 497L568 513" stroke="#5c8a2a" stroke-width="3" stroke-linecap="round"/>
+<text x="592" y="549.0" font-size="11" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="592" dy="0.0">Aprovou?</tspan></text>
+<circle cx="780" cy="505" r="15" fill="#fff" stroke="#587a82" stroke-width="1.5"/><circle cx="780" cy="505" r="11.5" fill="none" stroke="#587a82" stroke-width="1.2"/>
+<g transform="translate(780,505)" fill="none" stroke="#587a82" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<rect x="829.0" y="474.0" width="112" height="62" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(930.0,484.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="830.0" cy="475.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="830.0" y="475.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">7</text>
+<text x="885" y="501.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="885" dy="0.0">Registra o pedido</tspan><tspan x="885" dy="13.4">uma única vez</tspan></text>
+<rect x="1737.0" y="474.0" width="112" height="62" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(1838.0,484.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="1738.0" cy="475.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="1738.0" y="475.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">13</text>
+<text x="1793.0" y="501.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1793.0" dy="0.0">Concilia posição</tspan><tspan x="1793.0" dy="13.4">e histórico</tspan></text>
+<path d="M1909.0 479L1935.0 505L1909.0 531L1883.0 505Z" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1901.0 497L1917.0 513M1917.0 497L1901.0 513" stroke="#5c8a2a" stroke-width="3" stroke-linecap="round"/>
+<text x="1897.0" y="457.0" font-size="11" text-anchor="end" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1897.0" dy="0.0">Conferiu?</tspan></text>
+<path d="M460 402 L460 463.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M524 505 L550 505" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M602 505 L765 505" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="683.5" y="493.0" font-size="10.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="683.5" dy="0.0">Sim</tspan></text>
+<path d="M795 505 L829 505" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M576 479 L576 418.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="588" y="457.0" font-size="10.5" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="588" dy="0.0">Não</tspan></text>
+<rect x="969" y="453" width="240" height="104" rx="11" fill="#fbfdfd" stroke="#587a82" stroke-width="1.5" stroke-dasharray="2 4" stroke-linecap="round"/>
+<text x="1089.0" y="467.0" font-size="11" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1089.0" dy="0.0">Plano B (fallback)</tspan></text>
+<text x="1089.0" y="481.0" font-size="9.5" text-anchor="middle" font-weight="400" fill="#5d7479" dominant-baseline="central"><tspan x="1089.0" dy="0.0">sem evento do sistema central a tempo</tspan></text>
+<circle cx="998" cy="519" r="15" fill="#fff" stroke="#587a82" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="998" cy="519" r="11.5" fill="none" stroke="#587a82" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M998 513V519L1002 522" fill="none" stroke="#587a82" stroke-width="1.3" stroke-linecap="round"/>
+<circle cx="1180" cy="519" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<rect x="1037.0" y="493.0" width="104" height="52" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(1130.0,503.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<text x="1089.0" y="519.7" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1089.0" dy="0.0">Registra na API</tspan><tspan x="1089.0" dy="13.4">com fase mínima</tspan></text>
+<path d="M1013 519 L1037.0 519" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1141.0 519 L1165 519" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<rect x="1033.0" y="592.0" width="112" height="62" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(1134.0,602.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="1034.0" cy="593.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="1034.0" y="593.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">8</text>
+<text x="1089.0" y="619.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1089.0" dy="0.0">Aceita ou recusa</tspan><tspan x="1089.0" dy="13.4">o pedido</tspan></text>
+<path d="M1234.0 597L1260.0 623L1234.0 649L1208.0 623Z" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1226.0 615L1242.0 631M1242.0 615L1226.0 631" stroke="#5c8a2a" stroke-width="3" stroke-linecap="round"/>
+<text x="1268.0" y="647.0" font-size="11" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1268.0" dy="0.0">Resultado?</tspan></text>
+<circle cx="1538.0" cy="623" r="15" fill="#fff" stroke="#587a82" stroke-width="1.5"/><circle cx="1538.0" cy="623" r="11.5" fill="none" stroke="#587a82" stroke-width="1.2"/><path d="M1538.0 617V623L1542.0 626" fill="none" stroke="#587a82" stroke-width="1.3" stroke-linecap="round"/>
+<text x="1538.0" y="653.6" font-size="10.5" text-anchor="middle" font-weight="400" fill="#5d7479" dominant-baseline="central"><tspan x="1538.0" dy="0.0">Corte das 17h</tspan><tspan x="1538.0" dy="12.8">ou próxima janela</tspan></text>
+<rect x="1587.0" y="592.0" width="112" height="62" rx="8" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.5"/>
+<g transform="translate(1688.0,602.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle r="2.4"/><circle r="4.2" stroke-dasharray="1.6 1.6" stroke-width="2"/></g>
+<circle cx="1588.0" cy="593.0" r="9.5" fill="#5fa79c" stroke="#fff" stroke-width="1.5"/>
+<text x="1588.0" y="593.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">12</text>
+<text x="1643.0" y="626.0" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1643.0" dy="0.0">Liquida</tspan></text>
+<path d="M909 536.0 L909 623 L1033.0 623" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1145.0 623 L1208.0 623" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1260.0 623 L1444.0 623 L1444.0 421.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1352.0" y="611.0" font-size="10.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1352.0" dy="0.0">Aceitou</tspan></text>
+<path d="M1234.0 597 L1234.0 418.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1226.0" y="575.0" font-size="10.5" text-anchor="end" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1226.0" dy="0.0">Recusou</tspan></text>
+<path d="M1246.0 609 L1246.0 418.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1254.0" y="574.6" font-size="10.5" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1254.0" dy="0.0">Falhou, sem nova</tspan><tspan x="1254.0" dy="12.8">tentativa segura</tspan></text>
+<path d="M1234.0 649 L1234.0 675 L861 675 L861 536.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="853" y="648.6" font-size="10.5" text-anchor="end" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="853" dy="0.0">Falhou: nova</tspan><tspan x="853" dy="12.8">tentativa segura</tspan></text>
+<path d="M1500.0 387 L1538.0 387 L1538.0 608" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1553.0 623 L1587.0 623" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1699.0 623 L1793.0 623 L1793.0 536.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1849.0 505 L1883.0 505" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<path d="M1909.0 479 L1909.0 418.0" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1921.0" y="457.0" font-size="10.5" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1921.0" dy="0.0">Conferiu</tspan></text>
+<path d="M1909.0 531 L1909.0 710" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1921.0" y="553.0" font-size="10.5" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1921.0" dy="0.0">Divergiu</tspan></text>
+<rect x="1853.0" y="710.0" width="112" height="62" rx="8" fill="#fdf0f3" stroke="#dc9aad" stroke-width="1.5"/>
+<g transform="translate(1954.0,720.0)" fill="none" stroke="#587a82" stroke-width="1.2"><circle cx="0" cy="-2.5" r="2.6"/><path d="M-4.5 5c0-4 2-5.5 4.5-5.5s4.5 1.5 4.5 5.5z"/></g>
+<circle cx="1854.0" cy="711.0" r="9.5" fill="#d98199" stroke="#fff" stroke-width="1.5"/>
+<text x="1854.0" y="711.0" dy=".35em" font-size="10" text-anchor="middle" font-weight="700" fill="#fff">15</text>
+<text x="1909.0" y="737.3" font-size="11" text-anchor="middle" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1909.0" dy="0.0">Vê a mesma</tspan><tspan x="1909.0" dy="13.4">linha do tempo</tspan></text>
+<circle cx="2014.0" cy="741" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<text x="2014.0" y="766.6" font-size="10.5" text-anchor="middle" font-weight="400" fill="#5d7479" dominant-baseline="central"><tspan x="2014.0" dy="0.0">Divergência</tspan><tspan x="2014.0" dy="12.8">rastreada</tspan></text>
+<path d="M1965.0 741 L1999.0 741" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<circle cx="1444.0" cy="147.0" r="15" fill="#fff" stroke="#587a82" stroke-width="1.5"/><circle cx="1444.0" cy="147.0" r="11.5" fill="none" stroke="#587a82" stroke-width="1.2"/>
+<g transform="translate(1444.0,147.0)" fill="none" stroke="#587a82" stroke-width="1.2" stroke-linejoin="round"><rect x="-6" y="-4.2" width="12" height="8.4" rx="1"/><path d="M-6 -4l6 5 6-5"/></g>
+<path d="M1444.0 132.0 L1444.0 94 L1528.0 94" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1435.0" y="106.6" font-size="10.5" text-anchor="end" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1435.0" dy="0.0">Pede cancelar</tspan><tspan x="1435.0" dy="12.8">(até 17:59)</tspan></text>
+<path d="M1554.0 68L1580.0 94L1554.0 120L1528.0 94Z" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M1546.0 86L1562.0 102M1562.0 86L1546.0 102" stroke="#5c8a2a" stroke-width="3" stroke-linecap="round"/>
+<text x="1540.0" y="134.0" font-size="11" text-anchor="end" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1540.0" dy="0.0">Já liquidou?</tspan></text>
+<path d="M1580.0 94 L1623.0 94" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1601.5" y="82.0" font-size="10.5" text-anchor="middle" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1601.5" dy="0.0">Não</tspan></text>
+<circle cx="1638.0" cy="94" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<text x="1660.0" y="87.6" font-size="10.5" text-anchor="start" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1660.0" dy="0.0">Cancelado antes</tspan><tspan x="1660.0" dy="12.8">da liquidação</tspan></text>
+<path d="M1554.0 120 L1554.0 142 L1623.0 142" fill="none" stroke="#587a82" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#bp-sq)"/>
+<text x="1562.0" y="131.0" font-size="10.5" text-anchor="start" font-weight="700" fill="#27464e" dominant-baseline="central"><tspan x="1562.0" dy="0.0">Sim</tspan></text>
+<circle cx="1638.0" cy="142" r="15" fill="#fff" stroke="#8e8ac9" stroke-width="3.5"/>
+<text x="1660.0" y="135.6" font-size="10.5" text-anchor="start" font-weight="600" fill="#27464e" dominant-baseline="central"><tspan x="1660.0" dy="0.0">Recusado, com motivo</tspan><tspan x="1660.0" dy="12.8">(o caminho é o resgate)</tspan></text>
+<path d="M228 209.0 L228 372" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="237" y="290.5" font-size="10.5" text-anchor="start" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="237" dy="0.0">operação escolhida</tspan></text>
+<path d="M344 356.0 L344 284 L424 284 L424 209.0" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="384.0" y="260.6" font-size="10.5" text-anchor="middle" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="384.0" dy="0.0">regras</tspan><tspan x="384.0" dy="12.8">exibidas</tspan></text>
+<path d="M460 209.0 L460 372" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="469" y="299.6" font-size="10.5" text-anchor="start" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="469" dy="0.0">valor</tspan><tspan x="469" dy="12.8">informado</tspan></text>
+<path d="M681 372 L681 284 L496 284 L496 209.0" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="588.5" y="260.6" font-size="10.5" text-anchor="middle" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="588.5" dy="0.0">motivo e próximo passo:</tspan><tspan x="588.5" dy="12.8">volta ao passo 3</tspan></text>
+<path d="M780 209.0 L780 490" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="789" y="349.5" font-size="10.5" text-anchor="start" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="789" dy="0.0">operação confirmada</tspan></text>
+<path d="M1444.0 353.0 L1444.0 209.0" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="1453.0" y="281.0" font-size="10.5" text-anchor="start" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="1453.0" dy="0.0">pedido na tela</tspan></text>
+<path d="M1909.0 356.0 L1909.0 193" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="1918.0" y="274.5" font-size="10.5" text-anchor="start" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="1918.0" dy="0.0">posição atualizada</tspan></text>
+<path d="M1339.0 372 L1339.0 238" fill="none" stroke="#6f9bc2" stroke-width="1.4" stroke-dasharray="5 4" marker-start="url(#bp-ms)" marker-end="url(#bp-me)"/>
+<text x="1348.0" y="292.2" font-size="10.5" text-anchor="start" font-weight="400" fill="#4f7ea6" dominant-baseline="central"><tspan x="1348.0" dy="0.0">recusa com</tspan><tspan x="1348.0" dy="12.8">motivo e</tspan><tspan x="1348.0" dy="12.8">rastreio</tspan></text>
+</svg>

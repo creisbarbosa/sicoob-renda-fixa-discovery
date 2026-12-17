@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 360" role="img" aria-label="Ondas de entrega em BPMN: quatro ondas em sequência, cada uma seguida de um ponto de decisão sobre o critério de saída; se cumprido, avança e a última libera a expansão gradual; se não, as ondas 0 a 2 cortam o opcional e reordenam sem somar escopo, e a onda 3 ajusta, pausa ou reverte" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><defs><marker id="ondA" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#587a82"/></marker></defs>
+<rect x="16" y="16" width="1328" height="328" rx="6" fill="#fff" stroke="#587a82" stroke-width="1.4"/>
+<rect x="16" y="16" width="28" height="328" rx="0" fill="#a9cdc7" stroke="#587a82" stroke-width="1.4"/>
+<g transform="translate(30.0,180.0) rotate(-90)"><text text-anchor="middle" font-size="13" font-weight="700" fill="#27464e" dy=".35em">Trimestre de 13 semanas</text></g>
+<circle cx="85.0" cy="120" r="13" fill="#d9ecb9" stroke="#7ea04e" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="85.0" y="150.9" font-size="12" font-weight="400">Início do</tspan><tspan x="85.0" y="165.5" font-size="12" font-weight="400">trimestre</tspan></text>
+<rect x="132.8" y="62.0" width="150" height="116" rx="10" fill="#ece9f7" stroke="#8e8ac9" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="207.8" y="93.3" font-size="13" font-weight="700">Onda 0</tspan><tspan x="207.8" y="108.8" font-size="13" font-weight="700">Proteger e medir</tspan><tspan x="207.8" y="124.0" font-size="12" font-weight="400">auditoria +</tspan><tspan x="207.8" y="139.4" font-size="12" font-weight="400">linha de base</tspan></text>
+<rect x="200.8" y="155.0" width="14" height="14" rx="2" fill="#fff" stroke="#8e8ac9" stroke-width="1.3"/>
+<path d="M203.8,162.0 h8 M207.8,158.0 v8" stroke="#8e8ac9" stroke-width="1.4" fill="none"/>
+<text text-anchor="middle" fill="#5d767d"><tspan x="207.8" y="52.2" font-size="12" font-weight="400">semanas 1–2</tspan></text>
+<polygon points="335.6,102 353.6,120 335.6,138 317.6,120" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.6"/>
+<path d="M329.6,114 L341.6,126 M341.6,114 L329.6,126" stroke="#58783a" stroke-width="1.6" fill="none"/>
+<text text-anchor="middle" fill="#3d5a1f"><tspan x="335.6" y="52.2" font-size="12" font-weight="700">Critério de saída?</tspan></text>
+<rect x="388.40000000000003" y="62.0" width="150" height="116" rx="10" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="463.40000000000003" y="85.5" font-size="13" font-weight="700">Onda 1</tspan><tspan x="463.40000000000003" y="101.0" font-size="13" font-weight="700">Visível e</tspan><tspan x="463.40000000000003" y="116.5" font-size="13" font-weight="700">acompanhável</tspan><tspan x="463.40000000000003" y="131.7" font-size="12" font-weight="400">US1 · US2 · US7 ·</tspan><tspan x="463.40000000000003" y="147.2" font-size="12" font-weight="400">D0 só se T03 provar</tspan></text>
+<rect x="456.40000000000003" y="155.0" width="14" height="14" rx="2" fill="#fff" stroke="#7fa9a3" stroke-width="1.3"/>
+<path d="M459.40000000000003,162.0 h8 M463.40000000000003,158.0 v8" stroke="#7fa9a3" stroke-width="1.4" fill="none"/>
+<text text-anchor="middle" fill="#5d767d"><tspan x="463.40000000000003" y="52.2" font-size="12" font-weight="400">semanas 3–6</tspan></text>
+<polygon points="591.2,102 609.2,120 591.2,138 573.2,120" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.6"/>
+<path d="M585.2,114 L597.2,126 M597.2,114 L585.2,126" stroke="#58783a" stroke-width="1.6" fill="none"/>
+<text text-anchor="middle" fill="#3d5a1f"><tspan x="591.2" y="52.2" font-size="12" font-weight="700">Critério de saída?</tspan></text>
+<rect x="644.0" y="62.0" width="150" height="116" rx="10" fill="#edf3fa" stroke="#86a4c4" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="719.0" y="85.5" font-size="13" font-weight="700">Onda 2</tspan><tspan x="719.0" y="101.0" font-size="13" font-weight="700">Movimentar sem</tspan><tspan x="719.0" y="116.5" font-size="13" font-weight="700">tentativa e erro</tspan><tspan x="719.0" y="131.7" font-size="12" font-weight="400">US3 · US4 · US5 ·</tspan><tspan x="719.0" y="147.2" font-size="12" font-weight="400">cache condicionado</tspan></text>
+<rect x="712.0" y="155.0" width="14" height="14" rx="2" fill="#fff" stroke="#86a4c4" stroke-width="1.3"/>
+<path d="M715.0,162.0 h8 M719.0,158.0 v8" stroke="#86a4c4" stroke-width="1.4" fill="none"/>
+<text text-anchor="middle" fill="#5d767d"><tspan x="719.0" y="52.2" font-size="12" font-weight="400">semanas 7–10</tspan></text>
+<polygon points="846.8,102 864.8,120 846.8,138 828.8,120" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.6"/>
+<path d="M840.8,114 L852.8,126 M852.8,114 L840.8,126" stroke="#58783a" stroke-width="1.6" fill="none"/>
+<text text-anchor="middle" fill="#3d5a1f"><tspan x="846.8" y="52.2" font-size="12" font-weight="700">Critério de saída?</tspan></text>
+<rect x="899.5999999999999" y="62.0" width="150" height="116" rx="10" fill="#eaf4d6" stroke="#7ea04e" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="974.5999999999999" y="85.5" font-size="13" font-weight="700">Onda 3</tspan><tspan x="974.5999999999999" y="101.0" font-size="13" font-weight="700">Decidir, pilotar</tspan><tspan x="974.5999999999999" y="116.5" font-size="13" font-weight="700">e expandir</tspan><tspan x="974.5999999999999" y="131.7" font-size="12" font-weight="400">US6 · piloto ·</tspan><tspan x="974.5999999999999" y="147.2" font-size="12" font-weight="400">expansão gradual</tspan></text>
+<rect x="967.5999999999999" y="155.0" width="14" height="14" rx="2" fill="#fff" stroke="#7ea04e" stroke-width="1.3"/>
+<path d="M970.5999999999999,162.0 h8 M974.5999999999999,158.0 v8" stroke="#7ea04e" stroke-width="1.4" fill="none"/>
+<text text-anchor="middle" fill="#5d767d"><tspan x="974.5999999999999" y="52.2" font-size="12" font-weight="400">semanas 11–13</tspan></text>
+<polygon points="1102.3999999999999,102 1120.3999999999999,120 1102.3999999999999,138 1084.3999999999999,120" fill="#cfe5a8" stroke="#7ea04e" stroke-width="1.6"/>
+<path d="M1096.3999999999999,114 L1108.3999999999999,126 M1108.3999999999999,114 L1096.3999999999999,126" stroke="#58783a" stroke-width="1.6" fill="none"/>
+<text text-anchor="middle" fill="#3d5a1f"><tspan x="1102.3999999999999" y="52.2" font-size="12" font-weight="700">Guardrails e jornada ok?</tspan></text>
+<rect x="1155.1999999999998" y="90" width="100" height="60" rx="10" fill="#eef6f4" stroke="#7fa9a3" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="1205.1999999999998" y="116.6" font-size="13" font-weight="700">Expandir</tspan><tspan x="1205.1999999999998" y="132.5" font-size="13" font-weight="400">gradualmente</tspan></text>
+<circle cx="1302.9999999999998" cy="120" r="13" fill="#8e8ac9" stroke="#6f6bb0" stroke-width="3"/>
+<path d="M98,120 L132.8,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<path d="M282.8,120 L317.6,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<path d="M353.6,120 L388.4,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="371.0" y="112.2" font-size="12" font-weight="400">Sim</tspan></text>
+<path d="M538.4,120 L573.2,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<path d="M609.2,120 L644,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="626.6" y="112.2" font-size="12" font-weight="400">Sim</tspan></text>
+<path d="M794,120 L828.8,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<path d="M864.8,120 L899.6,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="882.1999999999999" y="112.2" font-size="12" font-weight="400">Sim</tspan></text>
+<path d="M1049.6,120 L1084.4,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<path d="M1120.4,120 L1155.2,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="1137.7999999999997" y="112.2" font-size="12" font-weight="400">Sim</tspan></text>
+<path d="M1255.2,120 L1290,120" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<rect x="291.6" y="250" width="599.1999999999999" height="60" rx="10" fill="#fdf0f3" stroke="#dc9aad" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="591.2" y="276.1" font-size="13" font-weight="700">Cortar o opcional e reordenar, sem somar escopo</tspan><tspan x="591.2" y="292.7" font-size="12" font-weight="400">se ainda não couber, a decisão sobe formalmente, com o risco registrado</tspan></text>
+<path d="M335.6,138 L335.6,250" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="start" fill="#27464e"><tspan x="343.6" y="198.2" font-size="12" font-weight="400">Não</tspan></text>
+<path d="M591.2,138 L591.2,250" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="start" fill="#27464e"><tspan x="599.2" y="198.2" font-size="12" font-weight="400">Não</tspan></text>
+<path d="M846.8,138 L846.8,250" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="start" fill="#27464e"><tspan x="854.8" y="198.2" font-size="12" font-weight="400">Não</tspan></text>
+<path d="M890.8,280 L912.8,280" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<circle cx="925.8" cy="280.0" r="13" fill="#8e8ac9" stroke="#6f6bb0" stroke-width="3"/>
+<rect x="987.3999999999999" y="250" width="230" height="60" rx="10" fill="#fdf0f3" stroke="#dc9aad" stroke-width="1.6"/>
+<text text-anchor="middle" fill="#27464e"><tspan x="1102.3999999999999" y="284.6" font-size="13" font-weight="700">Ajustar, pausar ou reverter</tspan></text>
+<path d="M1102.4,138 L1102.4,250" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<text text-anchor="start" fill="#27464e"><tspan x="1110.3999999999999" y="198.2" font-size="12" font-weight="400">Não</tspan></text>
+<path d="M1217.4,280 L1290,280" fill="none" stroke="#587a82" stroke-width="1.6" marker-end="url(#ondA)"/>
+<circle cx="1302.9999999999998" cy="280.0" r="13" fill="#8e8ac9" stroke="#6f6bb0" stroke-width="3"/>
+</svg>

@@ -1,0 +1,1861 @@
+{
+  "info": {
+    "name": "API Investimentos — Renda Fixa v2 (proposta para case)",
+    "description": "Collection de exemplo da proposta para case, com sistema fictício: `baseUrl` aponta para sandbox fictício (`sandbox.exemplo.siscoop.local`), não executável contra produção. Valores, IDs e token são de exemplo. Envelope único `{mensagens, resultado}` em sucesso e erro; cada item traz resposta de sucesso e de erro salvas. As chaves de idempotência são variáveis fixas de exemplo, estáveis por intenção: em retry da mesma intenção, reutilize a mesma chave; só gere uma nova para uma nova intenção — nunca uma chave nova a cada envio.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://sandbox.exemplo.siscoop.local",
+      "description": "Sandbox fictício do case. Alternativa fictícia: https://api.exemplo.siscoop.local"
+    },
+    {
+      "key": "token",
+      "value": "token_de_exemplo_ficticio",
+      "description": "Token de exemplo. Premissa: OAuth2 client_credentials identifica a aplicação; identidade do cooperado vem do contexto do canal/token do usuário final."
+    },
+    {
+      "key": "correlationId",
+      "value": "corr_exemplo_001"
+    },
+    {
+      "key": "idCliente",
+      "value": "cli_exemplo_001"
+    },
+    {
+      "key": "numCooperativa",
+      "value": "5001"
+    },
+    {
+      "key": "numConta",
+      "value": "10011"
+    },
+    {
+      "key": "idTitulo",
+      "value": "42"
+    },
+    {
+      "key": "idOperacao",
+      "value": "op_01JXYZ"
+    },
+    {
+      "key": "idSolicitacao",
+      "value": "sol_01JABC"
+    },
+    {
+      "key": "chaveIdempotenciaAplicacao",
+      "value": "11111111-1111-4111-8111-111111111111",
+      "description": "Fixa de exemplo, estável para esta intenção de aplicação. Retry reutiliza; nova intenção exige nova chave."
+    },
+    {
+      "key": "chaveIdempotenciaResgate",
+      "value": "22222222-2222-4222-8222-222222222222",
+      "description": "Fixa de exemplo, estável para esta intenção de resgate. Retry reutiliza; nova intenção exige nova chave."
+    },
+    {
+      "key": "chaveIdempotenciaCancelamento",
+      "value": "33333333-3333-4333-8333-333333333333",
+      "description": "Fixa de exemplo, estável para esta intenção de cancelamento. Retry reutiliza; nova intenção exige nova chave."
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar títulos disponíveis",
+      "description": "POST com contexto do cooperado (idCliente + cooperativa + conta) para elegibilidade. Escopo: investimentos_consulta.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/titulos/disponiveis",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "titulos",
+            "disponiveis"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 — títulos disponíveis",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/disponiveis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "disponiveis"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"dataBase\": \"2026-12-14T10:28:00-03:00\",\n    \"idadeDadoSegundos\": 120,\n    \"situacaoDataFreshness\": \"DEFASADO\",\n    \"titulos\": [\n      {\n        \"idTitulo\": \"42\",\n        \"tipo\": \"RDC\",\n        \"nome\": \"RDC Pós-fixado\",\n        \"emissor\": \"Cooperativa singular (exemplo)\",\n        \"valorMinimo\": 1000.0,\n        \"moeda\": \"BRL\",\n        \"indexador\": \"CDI\",\n        \"percentualIndexador\": 1.0,\n        \"taxaBrutaAnual\": null,\n        \"prazoMeses\": 36,\n        \"carenciaMeses\": 12,\n        \"dataVencimentoEstimada\": \"2029-12-14\",\n        \"dataFimCarenciaEstimada\": \"2027-12-14\",\n        \"liquidezAposCarencia\": true,\n        \"tributacao\": \"IR_REGRESSIVO_E_IOF_SE_APLICAVEL\",\n        \"regraTributariaId\": \"RT_EXEMPLO_RDC_REGRESSIVA\",\n        \"versaoRegra\": \"VR_EXEMPLO_001\",\n        \"custos\": [],\n        \"garantia\": {\n          \"tipo\": \"FGCOOP\",\n          \"limite\": 250000.0,\n          \"observacao\": \"Premissa a validar: cobertura conforme regulamento do FGCoop e elegibilidade do instrumento, por CPF/CNPJ e por instituição. Não é promessa de cobertura integral.\"\n        },\n        \"riscoResumo\": \"Risco de crédito da cooperativa emissora, observada a garantia aplicável.\",\n        \"janelaLiquidacao\": \"ATE_17H_DIA_UTIL\",\n        \"elegivel\": true,\n        \"motivoNaoElegivel\": null\n      },\n      {\n        \"idTitulo\": \"77\",\n        \"tipo\": \"LCI\",\n        \"nome\": \"LCI Pós-fixada\",\n        \"emissor\": \"Cooperativa singular (exemplo)\",\n        \"valorMinimo\": 1000.0,\n        \"moeda\": \"BRL\",\n        \"indexador\": \"CDI\",\n        \"percentualIndexador\": 0.9,\n        \"taxaBrutaAnual\": null,\n        \"prazoMeses\": 24,\n        \"carenciaMeses\": 12,\n        \"dataVencimentoEstimada\": \"2028-12-14\",\n        \"dataFimCarenciaEstimada\": \"2027-12-14\",\n        \"liquidezAposCarencia\": true,\n        \"tributacao\": \"ISENTO_IR_PF_SE_APLICAVEL\",\n        \"regraTributariaId\": \"RT_EXEMPLO_LCI_EMISSAO_ATE_2026\",\n        \"versaoRegra\": \"VR_EXEMPLO_001\",\n        \"custos\": [],\n        \"garantia\": {\n          \"tipo\": \"FGCOOP\",\n          \"limite\": 250000.0,\n          \"observacao\": \"Premissa a validar: cobertura conforme regulamento do FGCoop e elegibilidade do instrumento, por CPF/CNPJ e por instituição. Não é promessa de cobertura integral.\"\n        },\n        \"riscoResumo\": \"Risco de crédito da cooperativa emissora, observada a garantia aplicável.\",\n        \"janelaLiquidacao\": \"ATE_17H_DIA_UTIL\",\n        \"elegivel\": false,\n        \"motivoNaoElegivel\": \"TITULO_INDISPONIVEL_NA_COOPERATIVA\"\n      }\n    ]\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "403 — contexto divergente",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/disponiveis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "disponiveis"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SEM_PERMISSAO\",\n      \"mensagem\": \"Você não tem permissão para acessar esta conta ou operação.\",\n      \"proximoPasso\": \"VERIFICAR_CONTA_E_PERMISSOES\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Consultar posição",
+      "description": "Posição consolidada com data-base e idade/defasagem do dado. Escopo: investimentos_consulta.",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/posicao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "cooperativas",
+            "{{numCooperativa}}",
+            "contas",
+            "{{numConta}}",
+            "posicao"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 — posição consolidada",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/posicao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "posicao"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "ETag",
+              "value": "\"exemplo-etag-001\""
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"numCooperativa\": 5001,\n    \"numConta\": 10011,\n    \"dataBase\": \"2026-12-14T10:28:00-03:00\",\n    \"idadeDadoSegundos\": 120,\n    \"situacaoDataFreshness\": \"DEFASADO\",\n    \"estadoPosicao\": \"DESATUALIZADA\",\n    \"resumo\": {\n      \"valorAplicado\": 2500.0,\n      \"valorBrutoAtual\": 3000.0,\n      \"valorLiquidoEstimado\": 2920.0,\n      \"moeda\": \"BRL\"\n    },\n    \"operacoes\": [\n      {\n        \"idOperacao\": \"op_01JXYZ\",\n        \"idTitulo\": \"42\",\n        \"tipo\": \"RDC\",\n        \"nome\": \"RDC Pós-fixado\",\n        \"estado\": \"ATIVA\",\n        \"valorAplicado\": 1500.0,\n        \"valorBrutoAtual\": 1900.0,\n        \"jurosAcumulados\": 400.0,\n        \"irEstimado\": 80.0,\n        \"iofEstimado\": 0.0,\n        \"valorLiquidoEstimado\": 1820.0,\n        \"regraTributariaId\": \"RT_EXEMPLO_RDC_REGRESSIVA\",\n        \"rentabilidadeBrutaPeriodo\": 0.2667,\n        \"dataAplicacao\": \"2025-01-06T16:40:00-03:00\",\n        \"dataVencimento\": \"2028-01-06\",\n        \"dataFimCarencia\": \"2027-01-06\",\n        \"elegivelResgate\": false,\n        \"motivoNaoElegivel\": \"PRODUTO_EM_CARENCIA\",\n        \"dataLiberacaoResgate\": \"2027-01-06\",\n        \"dataBase\": \"2026-12-14T10:28:00-03:00\",\n        \"idadeDadoSegundos\": 120\n      },\n      {\n        \"idOperacao\": \"op_02KABC\",\n        \"idTitulo\": \"77\",\n        \"tipo\": \"LCI\",\n        \"nome\": \"LCI Pós-fixada\",\n        \"estado\": \"ATIVA\",\n        \"valorAplicado\": 1000.0,\n        \"valorBrutoAtual\": 1100.0,\n        \"jurosAcumulados\": 100.0,\n        \"irEstimado\": 0.0,\n        \"iofEstimado\": 0.0,\n        \"valorLiquidoEstimado\": 1100.0,\n        \"regraTributariaId\": \"RT_EXEMPLO_LCI_EMISSAO_ATE_2026\",\n        \"rentabilidadeBrutaPeriodo\": 0.1,\n        \"dataAplicacao\": \"2025-06-02T15:10:00-03:00\",\n        \"dataVencimento\": \"2027-06-02\",\n        \"dataFimCarencia\": \"2026-06-02\",\n        \"elegivelResgate\": true,\n        \"motivoNaoElegivel\": null,\n        \"dataLiberacaoResgate\": null,\n        \"dataBase\": \"2026-12-14T10:28:00-03:00\",\n        \"idadeDadoSegundos\": 120\n      }\n    ],\n    \"solicitacoesPendentes\": [\n      {\n        \"idSolicitacao\": \"sol_01JABC\",\n        \"idOperacao\": null,\n        \"tipo\": \"APLICACAO\",\n        \"estado\": \"ACEITA_PENDENTE_LIQUIDACAO\",\n        \"valor\": 1000.0,\n        \"moeda\": \"BRL\",\n        \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n        \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n        \"podeCancelar\": true\n      }\n    ]\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "304 — sem alteração (If-None-Match coincide com o ETag atual)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "If-None-Match",
+                "value": "\"exemplo-etag-001\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/posicao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "posicao"
+              ]
+            }
+          },
+          "status": "Not Modified",
+          "code": 304,
+          "header": [
+            {
+              "key": "ETag",
+              "value": "\"exemplo-etag-001\""
+            }
+          ],
+          "body": ""
+        },
+        {
+          "name": "403 — conta fora do contexto",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/posicao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "posicao"
+              ]
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SEM_PERMISSAO\",\n      \"mensagem\": \"Você não tem permissão para acessar esta conta ou operação.\",\n      \"proximoPasso\": \"VERIFICAR_CONTA_E_PERMISSOES\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "429 — limite de requisições",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/posicao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "posicao"
+              ]
+            }
+          },
+          "status": "Too Many Requests",
+          "code": 429,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Retry-After",
+              "value": "<segundos, conforme o parâmetro P14>"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"MUITAS_REQUISICOES\",\n      \"mensagem\": \"Muitas requisições em pouco tempo. Aguarde e tente novamente.\",\n      \"proximoPasso\": \"AGUARDAR_E_TENTAR_NOVAMENTE\",\n      \"podeTentarNovamente\": true,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Detalhar operação",
+      "description": "Detalhe completo da operação. Escopo: investimentos_consulta.",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/operacoes/{{idOperacao}}/detalhes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "operacoes",
+            "{{idOperacao}}",
+            "detalhes"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 — detalhe da operação",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/operacoes/{{idOperacao}}/detalhes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "operacoes",
+                "{{idOperacao}}",
+                "detalhes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "ETag",
+              "value": "\"exemplo-etag-001\""
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idOperacao\": \"op_01JXYZ\",\n    \"idTitulo\": \"42\",\n    \"tipo\": \"RDC\",\n    \"nome\": \"RDC Pós-fixado\",\n    \"estado\": \"ATIVA\",\n    \"valorAplicado\": 1500.0,\n    \"valorBrutoAtual\": 1900.0,\n    \"jurosAcumulados\": 400.0,\n    \"irEstimado\": 80.0,\n    \"iofEstimado\": 0.0,\n    \"valorLiquidoEstimado\": 1820.0,\n    \"regraTributariaId\": \"RT_EXEMPLO_RDC_REGRESSIVA\",\n    \"rentabilidadeBrutaPeriodo\": 0.2667,\n    \"dataAplicacao\": \"2025-01-06T16:40:00-03:00\",\n    \"dataVencimento\": \"2028-01-06\",\n    \"dataFimCarencia\": \"2027-01-06\",\n    \"elegivelResgate\": false,\n    \"motivoNaoElegivel\": \"PRODUTO_EM_CARENCIA\",\n    \"dataLiberacaoResgate\": \"2027-01-06\",\n    \"dataBase\": \"2026-12-14T10:28:00-03:00\",\n    \"idadeDadoSegundos\": 120\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "304 — sem alteração (If-None-Match coincide com o ETag atual)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "If-None-Match",
+                "value": "\"exemplo-etag-001\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/operacoes/{{idOperacao}}/detalhes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "operacoes",
+                "{{idOperacao}}",
+                "detalhes"
+              ]
+            }
+          },
+          "status": "Not Modified",
+          "code": 304,
+          "header": [
+            {
+              "key": "ETag",
+              "value": "\"exemplo-etag-001\""
+            }
+          ],
+          "body": ""
+        },
+        {
+          "name": "404 — operação não encontrada",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/operacoes/{{idOperacao}}/detalhes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "operacoes",
+                "{{idOperacao}}",
+                "detalhes"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"RECURSO_NAO_ENCONTRADO\",\n      \"mensagem\": \"Não encontramos o item solicitado.\",\n      \"proximoPasso\": \"VERIFICAR_IDENTIFICADOR_OU_CONTATAR_SUPORTE\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Linha do tempo da solicitação",
+      "description": "Rota nova: estados e eventos da solicitação (o `idSolicitacao` nasce no aceite; o `idOperacao` aparece quando a operação existe). Escopo: investimentos_consulta.",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}/linha-do-tempo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "solicitacoes",
+            "{{idSolicitacao}}",
+            "linha-do-tempo"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 — linha do tempo",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}/linha-do-tempo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}",
+                "linha-do-tempo"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_01JABC\",\n    \"idOperacao\": \"op_03LMNO\",\n    \"tipo\": \"APLICACAO\",\n    \"estadoAtual\": \"ATIVA\",\n    \"podeCancelar\": false,\n    \"prazoCancelamento\": null,\n    \"eventos\": [\n      {\n        \"estado\": \"SOLICITADA\",\n        \"dataHora\": \"2026-12-14T16:50:00-03:00\",\n        \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n        \"descricao\": \"Aplicação solicitada.\"\n      },\n      {\n        \"estado\": \"ACEITA_PENDENTE_LIQUIDACAO\",\n        \"dataHora\": \"2026-12-14T16:50:05-03:00\",\n        \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n        \"descricao\": \"Aceita e pendente de liquidação.\"\n      },\n      {\n        \"estado\": \"LIQUIDADA_PENDENTE_POSICAO\",\n        \"dataHora\": \"2026-12-14T16:58:00-03:00\",\n        \"previsaoLiquidacao\": null,\n        \"descricao\": \"Liquidada; a posição ainda será atualizada.\"\n      },\n      {\n        \"estado\": \"ATIVA\",\n        \"dataHora\": \"2026-12-15T10:30:00-03:00\",\n        \"previsaoLiquidacao\": null,\n        \"descricao\": \"Ativa na posição, conciliada (horário ilustrativo).\"\n      }\n    ]\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "404 — solicitação não encontrada",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}/linha-do-tempo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}",
+                "linha-do-tempo"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"RECURSO_NAO_ENCONTRADO\",\n      \"mensagem\": \"Não encontramos o item solicitado.\",\n      \"proximoPasso\": \"VERIFICAR_IDENTIFICADOR_OU_CONTATAR_SUPORTE\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Movimentações consolidadas",
+      "description": "Histórico por conta, com cursor. Escopo: investimentos_consulta.",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/movimentacoes?tipo=RESGATE&limite=50",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "cooperativas",
+            "{{numCooperativa}}",
+            "contas",
+            "{{numConta}}",
+            "movimentacoes"
+          ],
+          "query": [
+            {
+              "key": "tipo",
+              "value": "RESGATE"
+            },
+            {
+              "key": "limite",
+              "value": "50"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 — movimentações",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/movimentacoes?tipo=RESGATE&limite=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "movimentacoes"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "RESGATE"
+                },
+                {
+                  "key": "limite",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "ETag",
+              "value": "\"exemplo-etag-001\""
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"dataBase\": \"2026-12-14T10:28:00-03:00\",\n    \"idadeDadoSegundos\": 120,\n    \"situacaoDataFreshness\": \"DEFASADO\",\n    \"filtrosAplicados\": {\n      \"produto\": null,\n      \"tipo\": \"RESGATE\",\n      \"idOperacao\": null,\n      \"estado\": null,\n      \"dataInicio\": null,\n      \"dataFim\": null\n    },\n    \"itens\": [\n      {\n        \"idMovimentacao\": \"mov_01JDEF\",\n        \"idOperacao\": \"op_02KABC\",\n        \"idSolicitacao\": \"sol_01JGHI\",\n        \"tipo\": \"RESGATE\",\n        \"estado\": \"LIQUIDADA\",\n        \"dataSolicitacao\": \"2026-12-10T09:15:00-03:00\",\n        \"dataLiquidacao\": \"2026-12-10T16:40:00-03:00\",\n        \"valorBruto\": 1200.0,\n        \"ir\": 30.0,\n        \"iof\": 0.0,\n        \"custos\": 0.0,\n        \"valorLiquido\": 1170.0,\n        \"moeda\": \"BRL\"\n      }\n    ],\n    \"proximoCursor\": null\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "304 — sem alteração (If-None-Match coincide com o ETag atual)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "If-None-Match",
+                "value": "\"exemplo-etag-001\""
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/movimentacoes?tipo=RESGATE&limite=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "movimentacoes"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "RESGATE"
+                },
+                {
+                  "key": "limite",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "status": "Not Modified",
+          "code": 304,
+          "header": [
+            {
+              "key": "ETag",
+              "value": "\"exemplo-etag-001\""
+            }
+          ],
+          "body": ""
+        },
+        {
+          "name": "403 — conta fora do contexto",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/cooperativas/{{numCooperativa}}/contas/{{numConta}}/movimentacoes?tipo=RESGATE&limite=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cooperativas",
+                "{{numCooperativa}}",
+                "contas",
+                "{{numConta}}",
+                "movimentacoes"
+              ],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "RESGATE"
+                },
+                {
+                  "key": "limite",
+                  "value": "50"
+                }
+              ]
+            }
+          },
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SEM_PERMISSAO\",\n      \"mensagem\": \"Você não tem permissão para acessar esta conta ou operação.\",\n      \"proximoPasso\": \"VERIFICAR_CONTA_E_PERMISSOES\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Pré-validar aplicação",
+      "description": "Rota nova, sem movimentar valor. Escopo: investimentos_aplicacao.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/titulos/aplicar/pre-validacao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "titulos",
+            "aplicar",
+            "pre-validacao"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 — elegível",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/aplicar/pre-validacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "aplicar",
+                "pre-validacao"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"elegivel\": true,\n    \"valor\": 1000.0,\n    \"valorMinimo\": 1000.0,\n    \"valorFaltante\": 0.0,\n    \"moeda\": \"BRL\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"dataFimCarencia\": \"2027-12-14\",\n    \"dataVencimento\": \"2029-12-14\",\n    \"avisos\": [\n      {\n        \"codigo\": \"CARENCIA_ATE_DATA\",\n        \"mensagem\": \"Resgate disponível somente após o fim da carência, conforme regra do título.\"\n      }\n    ],\n    \"regraTributariaId\": \"RT_EXEMPLO_RDC_REGRESSIVA\",\n    \"versaoRegra\": \"VR_EXEMPLO_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "200 — não elegível (abaixo do mínimo)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/aplicar/pre-validacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "aplicar",
+                "pre-validacao"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"ABAIXO_DO_MINIMO\",\n      \"mensagem\": \"O valor está abaixo do mínimo deste título.\",\n      \"proximoPasso\": \"AJUSTAR_VALOR_PARA_O_MINIMO\",\n      \"podeTentarNovamente\": true,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"elegivel\": false,\n    \"valor\": 500.0,\n    \"valorMinimo\": 1000.0,\n    \"valorFaltante\": 500.0,\n    \"moeda\": \"BRL\",\n    \"previsaoLiquidacao\": null,\n    \"prazoCancelamento\": null,\n    \"dataFimCarencia\": null,\n    \"dataVencimento\": null,\n    \"avisos\": [],\n    \"regraTributariaId\": \"RT_EXEMPLO_RDC_REGRESSIVA\",\n    \"versaoRegra\": \"VR_EXEMPLO_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "400 — título inexistente",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/aplicar/pre-validacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "aplicar",
+                "pre-validacao"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"PRODUTO_INVALIDO\",\n      \"mensagem\": \"O título informado não existe ou não está disponível.\",\n      \"proximoPasso\": \"VOLTAR_AO_CATALOGO_ATUALIZADO\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Aplicar em título",
+      "description": "202 = aceita e pendente de liquidação. Idempotency-Key fixa de exemplo, estável por intenção: retry reutiliza a mesma chave; nova intenção, nova chave. Escopo: investimentos_aplicacao.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{chaveIdempotenciaAplicacao}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/titulos/aplicar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "titulos",
+            "aplicar"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "202 — aplicação aceita",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIdempotenciaAplicacao}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/aplicar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "aplicar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Accepted",
+          "code": 202,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SOLICITACAO_ACEITA\",\n      \"mensagem\": \"Aplicação aceita e pendente de liquidação.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_01JABC\",\n    \"idOperacao\": null,\n    \"tipo\": \"APLICACAO\",\n    \"estado\": \"ACEITA_PENDENTE_LIQUIDACAO\",\n    \"valor\": 1000.0,\n    \"moeda\": \"BRL\",\n    \"dataHoraSolicitacao\": \"2026-12-14T16:50:00-03:00\",\n    \"dataHoraAtualizacao\": \"2026-12-14T16:50:05-03:00\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"podeCancelar\": true,\n    \"idCorrelacao\": \"corr_exemplo_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "422 — saldo insuficiente",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIdempotenciaAplicacao}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/aplicar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "aplicar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idTitulo\": \"{{idTitulo}}\",\n  \"valor\": 1000.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SALDO_INSUFICIENTE\",\n      \"mensagem\": \"Saldo insuficiente para concluir a aplicação.\",\n      \"proximoPasso\": \"AJUSTAR_VALOR_OU_AGUARDAR_SALDO\",\n      \"podeTentarNovamente\": true,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Pré-validar resgate (em carência)",
+      "description": "Rota nova. Não elegível é resultado esperado: HTTP 200, elegivel=false e motivo em mensagens[]. Escopo: investimentos_resgate.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/titulos/resgatar/pre-validacao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "titulos",
+            "resgatar",
+            "pre-validacao"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idOperacao\": \"{{idOperacao}}\",\n  \"valor\": 500.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 — não elegível (carência)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/resgatar/pre-validacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "resgatar",
+                "pre-validacao"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idOperacao\": \"{{idOperacao}}\",\n  \"valor\": 500.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"PRODUTO_EM_CARENCIA\",\n      \"mensagem\": \"Este investimento ainda está em carência e não pode ser resgatado agora.\",\n      \"proximoPasso\": \"AGUARDAR_DATA_LIBERACAO\",\n      \"podeTentarNovamente\": false,\n      \"dataLiberacao\": \"2027-01-06\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"elegivel\": false,\n    \"valorBruto\": null,\n    \"irEstimado\": null,\n    \"iofEstimado\": null,\n    \"custos\": null,\n    \"valorLiquidoEstimado\": null,\n    \"moeda\": \"BRL\",\n    \"dataBaseCalculo\": null,\n    \"previsaoLiquidacao\": null,\n    \"prazoCancelamento\": null,\n    \"dataLiberacaoResgate\": \"2027-01-06\",\n    \"regraTributariaId\": \"RT_EXEMPLO_RDC_REGRESSIVA\",\n    \"versaoRegra\": \"VR_EXEMPLO_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "404 — operação não encontrada",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/resgatar/pre-validacao",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "resgatar",
+                "pre-validacao"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idOperacao\": \"{{idOperacao}}\",\n  \"valor\": 500.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"RECURSO_NAO_ENCONTRADO\",\n      \"mensagem\": \"Não encontramos o item solicitado.\",\n      \"proximoPasso\": \"VERIFICAR_IDENTIFICADOR_OU_CONTATAR_SUPORTE\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Resgatar título",
+      "description": "202 = aceita e pendente de liquidação. Idempotency-Key fixa de exemplo, estável por intenção. Escopo: investimentos_resgate. Usa a operação elegível op_02KABC; o exemplo salvo de erro mostra o 409 de carência da operação op_01JXYZ.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{chaveIdempotenciaResgate}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/titulos/resgatar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "titulos",
+            "resgatar"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idOperacao\": \"op_02KABC\",\n  \"valor\": 500.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "202 — resgate aceito",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIdempotenciaResgate}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/resgatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "resgatar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idOperacao\": \"op_02KABC\",\n  \"valor\": 500.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Accepted",
+          "code": 202,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SOLICITACAO_ACEITA\",\n      \"mensagem\": \"Resgate aceito e pendente de liquidação.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_02KDEF\",\n    \"idOperacao\": \"op_02KABC\",\n    \"tipo\": \"RESGATE\",\n    \"estado\": \"ACEITA_PENDENTE_LIQUIDACAO\",\n    \"valor\": 500.0,\n    \"moeda\": \"BRL\",\n    \"dataHoraSolicitacao\": \"2026-12-14T11:05:00-03:00\",\n    \"dataHoraAtualizacao\": \"2026-12-14T11:05:04-03:00\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"podeCancelar\": true,\n    \"idCorrelacao\": \"corr_exemplo_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "409 — produto em carência",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIdempotenciaResgate}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/titulos/resgatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "titulos",
+                "resgatar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011,\n  \"idOperacao\": \"op_02KABC\",\n  \"valor\": 500.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"PRODUTO_EM_CARENCIA\",\n      \"mensagem\": \"Este investimento ainda está em carência e não pode ser resgatado agora.\",\n      \"proximoPasso\": \"AGUARDAR_DATA_LIBERACAO\",\n      \"podeTentarNovamente\": false,\n      \"dataLiberacao\": \"2027-01-06\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Cancelar solicitação pendente",
+      "description": "Cancela a solicitação do caminho (`idSolicitacao`). Aceito até 17:59 somente se ainda não liquidada (premissa); corrida resolvida por estado atômico. Escopo de escrita conforme o tipo (aplicação ou resgate). Idempotency-Key fixa de exemplo, estável por intenção.",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{chaveIdempotenciaCancelamento}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}/cancelamento",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "solicitacoes",
+            "{{idSolicitacao}}",
+            "cancelamento"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "200 — cancelamento efetivado às 17:30 (ainda pendente)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIdempotenciaCancelamento}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}/cancelamento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}",
+                "cancelamento"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"CANCELAMENTO_EFETIVADO\",\n      \"mensagem\": \"Solicitação cancelada antes da liquidação.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_01JABC\",\n    \"idOperacao\": null,\n    \"tipo\": \"APLICACAO\",\n    \"estado\": \"CANCELADA\",\n    \"valor\": 1000.0,\n    \"moeda\": \"BRL\",\n    \"dataHoraSolicitacao\": \"2026-12-14T16:50:00-03:00\",\n    \"dataHoraAtualizacao\": \"2026-12-14T17:30:00-03:00\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"podeCancelar\": false,\n    \"idCorrelacao\": \"corr_exemplo_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "409 — já liquidada às 16:58",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{chaveIdempotenciaCancelamento}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}/cancelamento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}",
+                "cancelamento"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": \"{{idCliente}}\",\n  \"numCooperativa\": 5001,\n  \"numConta\": 10011\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"SOLICITACAO_JA_LIQUIDADA\",\n      \"mensagem\": \"A solicitação já foi liquidada e não pode mais ser cancelada.\",\n      \"proximoPasso\": \"SOLICITAR_RESGATE_CONFORME_CARENCIA\",\n      \"podeTentarNovamente\": false,\n      \"estadoFinal\": \"LIQUIDADA_PENDENTE_POSICAO\",\n      \"podeCancelar\": false,\n      \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_01JABC\",\n    \"idOperacao\": \"op_03LMNO\",\n    \"tipo\": \"APLICACAO\",\n    \"estado\": \"LIQUIDADA_PENDENTE_POSICAO\",\n    \"valor\": 1000.0,\n    \"moeda\": \"BRL\",\n    \"dataHoraSolicitacao\": \"2026-12-14T16:50:00-03:00\",\n    \"dataHoraAtualizacao\": \"2026-12-14T16:58:00-03:00\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"podeCancelar\": false,\n    \"idCorrelacao\": \"corr_exemplo_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    },
+    {
+      "name": "Consultar solicitação",
+      "description": "Rota nova: estado acompanhável. Escopo: investimentos_consulta.",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "solicitacoes",
+            "{{idSolicitacao}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 — estado da solicitação",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"OPERACAO_CONCLUIDA\",\n      \"mensagem\": \"Consulta realizada com sucesso.\",\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_01JABC\",\n    \"idOperacao\": null,\n    \"tipo\": \"APLICACAO\",\n    \"estado\": \"ACEITA_PENDENTE_LIQUIDACAO\",\n    \"valor\": 1000.0,\n    \"moeda\": \"BRL\",\n    \"dataHoraSolicitacao\": \"2026-12-14T16:50:00-03:00\",\n    \"dataHoraAtualizacao\": \"2026-12-14T16:50:05-03:00\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"podeCancelar\": true,\n    \"idCorrelacao\": \"corr_exemplo_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "200 — FALHOU no Plano B (código proposto MOVIMENTO_NAO_CONFIRMADO)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"MOVIMENTO_NAO_CONFIRMADO\",\n      \"mensagem\": \"Não encontramos a confirmação da operação depois da janela de liquidação. Já estamos verificando.\",\n      \"proximoPasso\": \"CONSULTAR_ESTADO_E_SEGUIR_PROXIMO_PASSO\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": {\n    \"idSolicitacao\": \"sol_01JABC\",\n    \"idOperacao\": null,\n    \"tipo\": \"APLICACAO\",\n    \"estado\": \"FALHOU\",\n    \"valor\": 1000.0,\n    \"moeda\": \"BRL\",\n    \"dataHoraSolicitacao\": \"2026-12-14T16:50:00-03:00\",\n    \"dataHoraAtualizacao\": \"2026-12-15T09:00:00-03:00\",\n    \"previsaoLiquidacao\": \"2026-12-14T17:00:00-03:00\",\n    \"prazoCancelamento\": \"2026-12-14T17:59:00-03:00\",\n    \"podeCancelar\": false,\n    \"idCorrelacao\": \"corr_exemplo_001\"\n  }\n}",
+          "_postman_previewlanguage": "json"
+        },
+        {
+          "name": "404 — solicitação não encontrada",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "{{correlationId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v2/solicitacoes/{{idSolicitacao}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "solicitacoes",
+                "{{idSolicitacao}}"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"mensagens\": [\n    {\n      \"codigo\": \"RECURSO_NAO_ENCONTRADO\",\n      \"mensagem\": \"Não encontramos o item solicitado.\",\n      \"proximoPasso\": \"VERIFICAR_IDENTIFICADOR_OU_CONTATAR_SUPORTE\",\n      \"podeTentarNovamente\": false,\n      \"idCorrelacao\": \"corr_exemplo_001\"\n    }\n  ],\n  \"resultado\": null\n}",
+          "_postman_previewlanguage": "json"
+        }
+      ]
+    }
+  ]
+}
