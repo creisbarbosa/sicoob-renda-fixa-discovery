@@ -314,7 +314,8 @@ dialog.bpmn-dlg svg{display:block;width:2085px;max-width:none}
 </style>
 <style>/* Redesign editorial: arquivo independente, sem bibliotecas ou fontes externas. */
 :root{--verde:#003641;--verde2:#007e72;--turq:#00ae9d;--claro:#eaf4f0;--linha:#dce6e1;--texto:#243f43;--muted:#5b7071;--radius:14px;--paper:#f5f6f2;--sidebar:218px;--header:76px}
-html{scroll-padding-top:100px}
+html{scroll-padding-top:0}
+main:focus{outline:none}
 body{background:var(--paper);font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 button,a{-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer}
@@ -509,7 +510,7 @@ section.swagger-cta a.detalhe:hover,section.swagger-cta a.detalhe:focus-visible,
 </div>
 <div class="progresso"><i id="barra"></i></div>
 </nav>
-<main id="conteudo">
+<main id="conteudo" tabindex="-1">
 <header class="hero" id="contexto"><div class="hero-eyebrow">Produto &amp; estratégia · estudo de caso</div>
 <h1>Experiência de renda fixa no canal digital</h1>
 <p>Estudo de produto e de sistemas sobre os investimentos RDC, LCI e LCA no SISCOOP TOP BRASIL: o que os cooperados e as cooperativas relataram, o que limita a solução e qual melhoria foi escolhida para o trimestre.</p>
@@ -1634,7 +1635,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySele
 function viewer(source,title,trigger){
  const d=document.createElement('dialog');d.className='viewer-dialog';d.setAttribute('aria-label',title);const bar=document.createElement('div');bar.className='viewer-bar';const label=document.createElement('strong');label.textContent=title;bar.append(label);
  const canvas=document.createElement('div');canvas.className='viewer-canvas';canvas.setAttribute('tabindex','0');canvas.setAttribute('aria-label','Diagrama ampliado. Role para explorar.');const clone=source.cloneNode(true);let width=Number(source.getAttribute('viewBox')?.split(/\s+/)[2])||1500;let zoom=1;
- const prefix='viewer-';clone.querySelectorAll('[id]').forEach(el=>{el.id=prefix+el.id;});clone.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(attr=>{if(attr.value.includes('url(#'))el.setAttribute(attr.name,attr.value.replace(/url\(#/g,'url(#'+prefix));});});
+ const prefix='viewer-';if(clone.id)clone.id=prefix+clone.id;clone.querySelectorAll('[id]').forEach(el=>{el.id=prefix+el.id;});clone.querySelectorAll('*').forEach(el=>{[...el.attributes].forEach(attr=>{if(attr.value.includes('url(#'))el.setAttribute(attr.name,attr.value.replace(/url\(#/g,'url(#'+prefix));});});
  clone.removeAttribute('tabindex');clone.style.width=width+'px';clone.style.minWidth='0';canvas.append(clone);const zoomOut=document.createElement('button'),zoomIn=document.createElement('button'),close=document.createElement('button');zoomOut.textContent='−';zoomOut.setAttribute('aria-label','Reduzir diagrama');zoomIn.textContent='+';zoomIn.setAttribute('aria-label','Aumentar diagrama');close.textContent='Fechar';function apply(){clone.style.width=(width*zoom)+'px';zoomOut.disabled=zoom<=.4;zoomIn.disabled=zoom>=2.4;}zoomIn.onclick=()=>{zoom=Math.min(2.4,+(zoom+.2).toFixed(1));apply();};zoomOut.onclick=()=>{zoom=Math.max(.4,+(zoom-.2).toFixed(1));apply();};close.onclick=()=>d.close();bar.append(zoomOut,zoomIn,close);d.append(bar,canvas);document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)d.close();});d.addEventListener('close',()=>{d.remove();trigger.focus();});d.showModal();close.focus();
 }
 document.querySelectorAll('[data-viewer]').forEach(btn=>btn.addEventListener('click',()=>{const source=document.getElementById(btn.dataset.viewer);viewer(source,btn.dataset.title,btn);}));
